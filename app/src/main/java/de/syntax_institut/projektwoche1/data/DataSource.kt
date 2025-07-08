@@ -1,6 +1,16 @@
 package de.syntax_institut.projektwoche1.data
 
+
 object DataSource {
+    val game =
+        GameRound(
+            gameStarted = false,
+            winningLevel = 0,
+            joker1 = true,
+            joker2 = true,
+            joker3 = true
+        )
+
     val questionsList = listOf(
         // Schwierigkeitsstufe 1 (Sehr einfach)
         Question(
@@ -99,7 +109,7 @@ object DataSource {
             answer2 = "val?",
             answer3 = "String?",
             answer4 = "Int?",
-            correctAnswer = "answer3", // Oder answer4, da es um das Fragezeichen geht
+            correctAnswer = "answer3",
             phoneJokerHint = "Es ist das Fragezeichen nach dem Typ."
         ),
         Question(

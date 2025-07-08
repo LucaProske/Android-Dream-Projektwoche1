@@ -25,7 +25,7 @@ fun Background(
     fillMaxSize()
     ) {
         Image(
-            painter = painterResource(id = R.drawable.b),
+            painter = painterResource(id = R.drawable.backgroundfoto),
             contentDescription = "Hintergrundbild",
             modifier = Modifier.fillMaxSize().blur(13.dp).alpha(.8f),
             contentScale = ContentScale.Crop,

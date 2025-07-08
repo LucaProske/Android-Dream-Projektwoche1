@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Projektwoche1Theme {
-                SplashScreen()
+                StartSplashScreen()
             }
         }
     }

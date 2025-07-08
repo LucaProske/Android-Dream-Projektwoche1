@@ -28,7 +28,7 @@ import de.syntax_institut.projektwoche1.ui.screens.HomeScreen
 import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 
 /**
- * 
+ *
  */
 @SuppressLint("RestrictedApi")
 @OptIn(ExperimentalMaterial3Api::class)

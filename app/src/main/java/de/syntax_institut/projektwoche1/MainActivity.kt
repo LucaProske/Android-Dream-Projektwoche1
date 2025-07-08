@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import de.syntax_institut.projektwoche1.ui.AppStart
+import de.syntax_institut.projektwoche1.ui.screens.StartSplashScreen
 import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Projektwoche1Theme {
-                AppStart()
+                StartSplashScreen()
             }
         }
     }

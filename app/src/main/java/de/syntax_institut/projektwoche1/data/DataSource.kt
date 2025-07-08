@@ -12,6 +12,24 @@ object DataSource {
             isGameOver = false
         )
 
+    val levels = listOf(
+        Level(1, "€ 50"),
+        Level(2, "€ 100"),
+        Level(3, "€ 200"),
+        Level(4, "€ 300"),
+        Level(5, "€ 500"),
+        Level(6, "€ 1.000"),
+        Level(7, "€ 2.000"),
+        Level(8, "€ 4.000"),
+        Level(9, "€ 8.000"),
+        Level(10, "€ 16.000"),
+        Level(11, "€ 32.000"),
+        Level(12, "€ 64.000"),
+        Level(13, "€ 125.000"),
+        Level(14, "€ 500.000"),
+        Level(15, "€ 1 MILLION")
+    ).reversed()
+
     val questionsList = listOf(
         // Schwierigkeitsstufe 1 (Sehr einfach)
         Question(

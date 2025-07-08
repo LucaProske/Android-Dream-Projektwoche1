@@ -9,16 +9,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import de.syntax_institut.projektwoche1.ui.theme.backgroundBlue
 
 @Composable
 fun TintedBackground(
     modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .padding(0.dp)
-            .background(Color(0xFFBBDEFB))
+            .background(backgroundBlue)
     )
 }
 

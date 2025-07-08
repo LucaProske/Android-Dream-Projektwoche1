@@ -7,8 +7,11 @@ object DataSource {
             gameStarted = false,
             winningLevel = 0,
             joker1 = true,
+            joker1view = false,
             joker2 = true,
+            joker2view = false,
             joker3 = true,
+            joker3view = false,
             isGameOver = false
         )
 

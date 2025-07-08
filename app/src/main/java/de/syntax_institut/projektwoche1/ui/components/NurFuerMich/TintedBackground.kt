@@ -1,4 +1,4 @@
-package de.syntax_institut.projektwoche1.ui.components
+package de.syntax_institut.projektwoche1.ui.components.NurFuerMich
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

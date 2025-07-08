@@ -1,5 +1,4 @@
-package de.syntax_institut.projektwoche1.ui.components
-
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,10 +23,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.syntax_institut.projektwoche1.data.Question
 import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 
 @Composable
 fun AnswerAndQuestion(
+    currentQuestion: Question,
+    selectedAnswerKey: String?,
+    answerConfirmed: Boolean,
+    isAnswerCorrect: Boolean?,
+    onSelectAnswer: (String) -> Unit, // Callback für Antwortauswahl
+    onConfirmAnswer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -36,10 +42,10 @@ fun AnswerAndQuestion(
             .background(Color.Black)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Bottom
     ) {
         Text(
-            text = "Hier steht die Frage",
+            text = currentQuestion.questionText,
             color = Color.White,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
@@ -60,89 +66,100 @@ fun AnswerAndQuestion(
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            @Composable
+            fun AnswerButton(answerKey: String, answerText: String) {
+                val buttonColor = when {
+                    answerConfirmed -> {
+                        if (answerKey == currentQuestion.correctAnswer) {
+                            Color.Green
+                        } else if (answerKey == selectedAnswerKey && isAnswerCorrect == false) {
+                            Color.Red
+                        } else {
+                            Color(0xFF007BFF)
+                        }
+                    }
+
+                    answerKey == selectedAnswerKey -> Color(0xFF0056B3)
+                    else -> Color(0xFF007BFF)
+                }
+
+                Log.d(
+                    "AnswerButton",
+                    "Button '$answerKey': answerConfirmed: $answerConfirmed, isAnswerCorrect: $isAnswerCorrect, selectedAnswerKey: $selectedAnswerKey, correct: ${currentQuestion.correctAnswer}"
+                )
+                Button(
+                    onClick = { onSelectAnswer(answerKey) },
+                    colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 8.dp)
+                        .height(IntrinsicSize.Min),
+                    enabled = !answerConfirmed
+                ) {
+                    Text(
+                        text = answerText,
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(
-                    onClick = { },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF007BFF)),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp)
-                        .height(IntrinsicSize.Min)
-                ) {
-                    Text(
-                        text = "A: Antwort A",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Start
-                    )
-                }
-                Button(
-                    onClick = { },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF007BFF)),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 8.dp)
-                        .height(IntrinsicSize.Min)
-                ) {
-                    Text(
-                        text = "B: Antwort B",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Start
-                    )
-                }
+                AnswerButton("answer1", "A: ${currentQuestion.answer1}")
+                AnswerButton("answer2", "B: ${currentQuestion.answer2}")
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(
-                    onClick = { },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF007BFF)),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(end = 8.dp)
-                        .height(IntrinsicSize.Min)
-                ) {
-                    Text(
-                        text = "C: Antwort C",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Start
-                    )
-                }
-                Button(
-                    onClick = { },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF007BFF)),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 8.dp)
-                        .height(IntrinsicSize.Min)
-                ) {
-                    Text(
-                        text = "D: Antwort D",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Start
-                    )
-                }
+                AnswerButton("answer3", "C: ${currentQuestion.answer3}")
+                AnswerButton("answer4", "D: ${currentQuestion.answer4}")
             }
+        }
+
+        Button(
+            onClick = onConfirmAnswer,
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+            enabled = selectedAnswerKey != null && !answerConfirmed
+        ) {
+            Text(text = "Antwort bestätigen", color = Color.White, fontSize = 20.sp)
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable
 fun AnswerAndQuestionPreview() {
     Projektwoche1Theme {
-        AnswerAndQuestion()
+        val dummyQuestion = Question(
+            id = 1,
+            questionText = "Was ist die Hauptstadt von Frankreich?",
+            answer1 = "Berlin",
+            answer2 = "Paris",
+            answer3 = "Rom",
+            answer4 = "Madrid",
+            correctAnswer = "answer2",
+            difficulty = 1,
+            phoneJokerHint = "Paris ist eine wunderschöne Stadt an der Seine"
+        )
+        AnswerAndQuestion(
+            currentQuestion = dummyQuestion,
+            selectedAnswerKey = "answer1",
+            answerConfirmed = false,
+            isAnswerCorrect = null,
+            onSelectAnswer = {},
+            onConfirmAnswer = {}
+        )
     }
 }

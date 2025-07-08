@@ -5,5 +5,6 @@ data class GameRound(
     val winningLevel: Int,
     val joker1: Boolean,
     val joker2: Boolean,
-    val joker3: Boolean
+    val joker3: Boolean,
+    val isGameOver: Boolean
 )

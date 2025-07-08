@@ -8,7 +8,8 @@ object DataSource {
             winningLevel = 0,
             joker1 = true,
             joker2 = true,
-            joker3 = true
+            joker3 = true,
+            isGameOver = false
         )
 
     val questionsList = listOf(

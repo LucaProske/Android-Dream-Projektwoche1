@@ -59,7 +59,6 @@ fun AnswerAndQuestion(
                     )
                 )
                 .padding(20.dp)
-//                .padding(bottom = 12.dp)
         )
         Spacer(modifier = Modifier.height(16.dp))
         Column(
@@ -117,7 +116,7 @@ fun AnswerAndQuestion(
                         Text(
                             text = answerText,
                             color = Color.White,
-                            fontSize = 18.sp,
+                            fontSize = 12.sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -126,42 +125,30 @@ fun AnswerAndQuestion(
                     }
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AnswerButton(
-                    answerKey = "answer1",
-                    answerText = currentQuestion.answer1,
-                    displayLetter = "A:",
-                    modifier = Modifier.weight(1f)
-                )
-                AnswerButton(
-                    answerKey = "answer2",
-                    answerText = currentQuestion.answer2,
-                    displayLetter = "B:",
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AnswerButton(
-                    answerKey = "answer3",
-                    answerText = currentQuestion.answer3,
-                    displayLetter = "C:",
-                    modifier = Modifier.weight(1f)
-                )
-                AnswerButton(
-                    answerKey = "answer4",
-                    answerText = currentQuestion.answer4,
-                    displayLetter = "D:",
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            AnswerButton(
+                answerKey = "answer1",
+                answerText = currentQuestion.answer1,
+                displayLetter = "A:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer2",
+                answerText = currentQuestion.answer2,
+                displayLetter = "B:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer3",
+                answerText = currentQuestion.answer3,
+                displayLetter = "C:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer4",
+                answerText = currentQuestion.answer4,
+                displayLetter = "D:",
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }

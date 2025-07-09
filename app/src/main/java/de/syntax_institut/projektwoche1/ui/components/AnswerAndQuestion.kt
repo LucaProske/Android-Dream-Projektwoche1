@@ -40,14 +40,15 @@ fun AnswerAndQuestion(
 ) {
     Column(
         modifier = modifier
-            .fillMaxSize()
+            .fillMaxWidth()
+            .height(40.dp)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = currentQuestion.questionText,
             color = Color.White,
-            fontSize = 22.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -63,8 +64,8 @@ fun AnswerAndQuestion(
         Spacer(modifier = Modifier.height(16.dp))
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+                .fillMaxWidth(),
+                //.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Top)
         ) {
@@ -98,8 +99,8 @@ fun AnswerAndQuestion(
                     onClick = { onSelectAnswer(answerKey) },
                     colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                     modifier = modifier
-                        .height(IntrinsicSize.Min)
-                        .height(70.dp)
+                        //.height(IntrinsicSize.Min)
+                        .height(40.dp)
                         .clip(RoundedCornerShape(8.dp)),
                     enabled = !answerConfirmed
                 ) {

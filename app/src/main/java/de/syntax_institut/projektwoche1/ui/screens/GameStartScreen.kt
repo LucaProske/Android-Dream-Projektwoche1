@@ -97,7 +97,8 @@ fun GameStartScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(0.46f)
+                        .height(350.dp)
+                       // .weight(0.46f)
                 ) {
                     Column(
                         modifier = Modifier
@@ -105,34 +106,36 @@ fun GameStartScreen(
                             .fillMaxHeight(),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                    JokerButtons(
-                        joker5050Available = gameRound.joker1 && !gameRound.joker1view,
-                        jokerAudienceAvailable = gameRound.joker2 && !gameRound.joker2view,
-                        jokerPhoneAvailable = gameRound.joker3 && !gameRound.joker3view,
-                        onUseJoker = { jokerType ->
-                            when (jokerType) {
-                                "50:50" -> gameViewModel.useJoker1_5050()
-                                "Audience" -> gameViewModel.useJoker2_Audience()
-                                "Phone" -> gameViewModel.useJoker3_Phone()
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 16.dp, start = 8.dp, end = 8.dp)
-                    )
+                        JokerButtons(
+                            joker5050Available = gameRound.joker1 && !gameRound.joker1view,
+                            jokerAudienceAvailable = gameRound.joker2 && !gameRound.joker2view,
+                            jokerPhoneAvailable = gameRound.joker3 && !gameRound.joker3view,
+                            onUseJoker = { jokerType ->
+                                when (jokerType) {
+                                    "50:50" -> gameViewModel.useJoker1_5050()
+                                    "Audience" -> gameViewModel.useJoker2_Audience()
+                                    "Phone" -> gameViewModel.useJoker3_Phone()
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 16.dp, start = 8.dp, end = 8.dp)
+                        )
 
                         Column(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
+                                //.fillMaxWidth()
+                                .width(310.dp)
+                                .height(290.dp)
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.SpaceEvenly
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
+                                   // .fillMaxWidth()
+                                    .width(300.dp)
+                                    .height(125.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (showAudienceJokerDisplay) {
@@ -144,8 +147,9 @@ fun GameStartScreen(
 
                             Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
+                                   // .fillMaxWidth()
+                                    .width(300.dp)
+                                    .height(125.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (showPhoneJokerDisplay) {
@@ -154,6 +158,9 @@ fun GameStartScreen(
                                     )
                                 }
                             }
+                            Spacer(
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
 
@@ -162,12 +169,13 @@ fun GameStartScreen(
                         gameRound = gameRound,
                         levels = levels,
                         modifier = Modifier
-                            .weight(0.35f)
+                            .width(130.dp)
+                            .height(340.dp)
                             .fillMaxHeight()
                             .padding(end = 16.dp, top = 16.dp, bottom = 10.dp, start = 8.dp)
                     )
                 }
-
+Spacer(modifier = Modifier.weight(0.5f))
                 currentQuestion?.let {
                     AnswerAndQuestion(
                         currentQuestion = it,
@@ -177,7 +185,8 @@ fun GameStartScreen(
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(0.54f),
+                        .height(350.dp),
+                            //.weight(0.54f),
                         confirmButton = {}
                     )
                 }

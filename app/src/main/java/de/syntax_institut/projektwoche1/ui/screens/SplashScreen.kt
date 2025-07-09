@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import de.syntax_institut.projektwoche1.R
+import de.syntax_institut.projektwoche1.ui.components.Background
 import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 import de.syntax_institut.projektwoche1.ui.theme.backgroundSplashColor
 import kotlinx.coroutines.delay
@@ -56,11 +57,11 @@ fun SplashScreen(
     }
 
     Box(
-        modifier.fillMaxSize()
-            .background(backgroundSplashColor),
+        modifier.fillMaxSize(),
+//            .background(backgroundSplashColor),
         contentAlignment = Alignment.Center,
-
         ) {
+        Background()
         Image(
             painter = painterResource(id = R.drawable.logo_wwmfa),
             contentDescription = "Logo"

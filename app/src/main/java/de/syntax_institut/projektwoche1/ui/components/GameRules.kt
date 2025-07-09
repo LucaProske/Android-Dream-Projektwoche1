@@ -54,33 +54,33 @@ fun GameRules(
         Spacer(modifier.height(5.dp))
 
         Row {
-            Image(
-                painter = painterResource(id = R.drawable.eurocoin),
-                contentDescription = "Logo", modifier
-                    .size(50.dp)
-            )
+//            Image(
+//                painter = painterResource(id = R.drawable.eurocoin),
+//                contentDescription = "Logo", modifier
+//                    .size(50.dp)
+//            )
             Text(
                 "Spielregeln",
                 fontSize = 35.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Blue,
-                fontFamily = FontFamily.Cursive,
+//                color = Color.Blue,
+//                fontFamily = FontFamily.Cursive,
             )
-            Image(
-                painter = painterResource(id = R.drawable.eurocoin),
-                contentDescription = "Logo", modifier
-                    .size(35.dp)
-            )
+//            Image(
+//                painter = painterResource(id = R.drawable.eurocoin),
+//                contentDescription = "Logo", modifier
+//                    .size(35.dp)
+//            )
         }
         Spacer(modifier.height(10.dp))
-        Text(
-            "\uD83D\uDCDC",
-            fontSize = 50.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = backgroundSplashColor,
-            fontFamily = FontFamily.Serif,
-        )
-        Spacer(modifier.height(50.dp))
+//        Text(
+//            "\uD83D\uDCDC",
+//            fontSize = 50.sp,
+//            fontWeight = FontWeight.SemiBold,
+//            color = backgroundSplashColor,
+//            fontFamily = FontFamily.Serif,
+//        )
+//        Spacer(modifier.height(50.dp))
         Card(
             modifier
                 .height(500.dp)
@@ -173,9 +173,9 @@ fun GameRules(
 
                 Text(
                     "Du hast verschiedene Joker, die Du bei schweren Fragen einsetzen kannst:\n" +
-                            "\uD83C\uDFAD 50:50-Joker - Zwei falsche Antworten fallen weg.\n" +
-                            "\uD83D\uDC65 Publikums-Joker - Das Publikum stimmt ab.\n" +
-                            "\uD83D\uDCDE Telefon-Joker - Dir wird ein Tipp gegeben!\n",
+                            "\uD83C\uDFAD   50:50-Joker - Zwei falsche Antworten fallen weg.\n" +
+                            "\uD83D\uDC65   Publikums-Joker - Das Publikum stimmt ab.\n" +
+                            "\uD83D\uDCDE   Telefon-Joker - Dir wird ein Tipp gegeben!\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
@@ -201,7 +201,7 @@ fun GameRules(
 
 
                 Text(
-                    "Du hast das Spiel gewonnen, wenn du alle Fragen richtig beantwortet hast. Es endet vorzeitig, sobald du eine Frage falsch beantwortest.",
+                    "Du hast das Spiel gewonnen, wenn du alle Fragen richtig beantwortet hast. Es endet vorzeitig, sobald du eine Frage falsch beantwortest.\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,

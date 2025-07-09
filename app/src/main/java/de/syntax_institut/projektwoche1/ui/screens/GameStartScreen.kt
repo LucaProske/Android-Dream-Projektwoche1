@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -96,10 +97,14 @@ fun GameStartScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(0.40f),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
+                        .weight(0.46f)
                 ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(0.65f)
+                            .fillMaxHeight(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
                     JokerButtons(
                         joker5050Available = gameRound.joker1 && !gameRound.joker1view,
                         jokerAudienceAvailable = gameRound.joker2 && !gameRound.joker2view,
@@ -112,32 +117,54 @@ fun GameStartScreen(
                             }
                         },
                         modifier = Modifier
-                            .weight(0.3f)
-                            .padding(start = 8.dp, top = 16.dp, bottom = 16.dp, end = 8.dp)
+                            .fillMaxWidth()
+                            .padding(top = 16.dp, start = 8.dp, end = 8.dp)
                     )
 
-                    if (showAudienceJokerDisplay) {
-                        AudienceJokerDisplay(
+                        Column(
                             modifier = Modifier
-                                .weight(0.38f)
-                                .padding(horizontal = 8.dp, vertical = 10.dp)
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.weight(0.38f))
+                                .fillMaxWidth()
+                                .weight(1f)
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(1f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (showAudienceJokerDisplay) {
+                                    AudienceJokerDisplay(
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(1f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (showPhoneJokerDisplay) {
+                                    PhoneJokerDisplay(
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+                        }
                     }
+
 
                     WinningLevelsDisplay(
                         gameRound = gameRound,
                         levels = levels,
                         modifier = Modifier
-                            .weight(0.32f)
+                            .weight(0.35f)
+                            .fillMaxHeight()
                             .padding(end = 16.dp, top = 16.dp, bottom = 10.dp, start = 8.dp)
-                    )
-                }
-
-                if (showPhoneJokerDisplay) {
-                    PhoneJokerDisplay(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                     )
                 }
 
@@ -150,7 +177,7 @@ fun GameStartScreen(
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(0.4f),
+                            .weight(0.54f),
                         confirmButton = {}
                     )
                 }

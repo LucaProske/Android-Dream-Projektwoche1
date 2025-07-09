@@ -57,9 +57,7 @@ fun GameRules(
             Image(
                 painter = painterResource(id = R.drawable.eurocoin),
                 contentDescription = "Logo", modifier
-
                     .size(50.dp)
-
             )
             Text(
                 "Spielregeln",
@@ -72,9 +70,7 @@ fun GameRules(
                 painter = painterResource(id = R.drawable.eurocoin),
                 contentDescription = "Logo", modifier
                     .size(35.dp)
-
             )
-
         }
         Spacer(modifier.height(10.dp))
         Text(
@@ -112,8 +108,8 @@ fun GameRules(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "1. Ziel des Spiels:",
-                        fontSize = 15.sp,
+                        "Ziel des Spiels",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = backgroundSplashColor,
                         fontFamily = FontFamily.Serif,
@@ -123,7 +119,7 @@ fun GameRules(
 
 
                 Text(
-                    "Beantworte richtig so viele Fragen wie möglich, um die Million zu gewinnen! Es gibt 15 Fragen!",
+                    "Um den Millionengewinn abzusahnen, musst Du alle 15 Fragen richtig beantworten! Bei jeder richtigen Antwort verdoppelt sich der mögliche Gewinn.\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
@@ -138,8 +134,8 @@ fun GameRules(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "2. Fragen und Antworten:",
-                        fontSize = 15.sp,
+                        "Fragen und Antworten",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = backgroundSplashColor,
                         fontFamily = FontFamily.Serif,
@@ -149,7 +145,7 @@ fun GameRules(
 
 
                 Text(
-                    "Du erhältst eine Frage mit vier Antwortmöglichkeiten. Wähle diejenige, die du für richtig hältst.",
+                    "Jede Frage hat vier mögliche Antworten. Wähle davon die Antwort, die du für richtig hältst. Mit dem Absenden Deiner Antwort legst Du Dich fest.\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
@@ -165,8 +161,8 @@ fun GameRules(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "3. Hilfen",
-                        fontSize = 15.sp,
+                        "Joker als Hilfe",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = backgroundSplashColor,
                         fontFamily = FontFamily.Serif,
@@ -176,11 +172,10 @@ fun GameRules(
 
 
                 Text(
-                    "Du hast verschiedene Hilfsmittel, um dir bei schwierigen Fragen zu helfen, z.B.:\n" +
-                            "\n" +
-                            "50:50: Es bleiben zwei Antwortmöglichkeiten übrig.\uD83C\uDFAD\n" +
-                            "Publikumsjoker: Das Publikum stimmt ab. \uD83D\uDC65\n" +
-                            "Telefonjoker: Dir wird ein Tipp gegeben! \uD83D\uDCDE",
+                    "Du hast verschiedene Joker, die Du bei schweren Fragen einsetzen kannst:\n" +
+                            "\uD83C\uDFAD 50:50-Joker - Zwei falsche Antworten fallen weg.\n" +
+                            "\uD83D\uDC65 Publikums-Joker - Das Publikum stimmt ab.\n" +
+                            "\uD83D\uDCDE Telefon-Joker - Dir wird ein Tipp gegeben!\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
@@ -195,8 +190,8 @@ fun GameRules(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "4. Spielende",
-                        fontSize = 15.sp,
+                        "Spielende",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = backgroundSplashColor,
                         fontFamily = FontFamily.Serif,
@@ -206,7 +201,7 @@ fun GameRules(
 
 
                 Text(
-                    "Das Spiel endet, wenn du eine Frage falsch beantwortest oder wenn du alle Fragen Richtig beantwortest.",
+                    "Du hast das Spiel gewonnen, wenn du alle Fragen richtig beantwortet hast. Es endet vorzeitig, sobald du eine Frage falsch beantwortest.",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
@@ -221,8 +216,8 @@ fun GameRules(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        "5. Gewinn:",
-                        fontSize = 15.sp,
+                        "Gewinn:",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = backgroundSplashColor,
                         fontFamily = FontFamily.Serif,
@@ -232,7 +227,7 @@ fun GameRules(
 
 
                 Text(
-                    "Der Hauptpreis ist die 1.000.000 € ! Aber auch bei kleineren Gewinnstufen kannst du viel Spaß haben.",
+                    "Der Hauptpreis beträgt 1.000.000 ฿! Im Gewinnfall wird Dir der Betrag für 5 Jahre in Melania Coin angelegt.\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,

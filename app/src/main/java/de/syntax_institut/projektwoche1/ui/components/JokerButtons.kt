@@ -44,9 +44,9 @@ fun JokerButtons(
     onUseJoker: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val jokerButtonWidth = 90.dp
-    val jokerButtonHeight = 50.dp
-    val jokerCornerRadius = 25.dp
+    val jokerButtonWidth = 80.dp
+    val jokerButtonHeight = 46.dp
+    val jokerCornerRadius = 23.dp
     val jokerIconSize = 30.dp
 
     Row(
@@ -143,7 +143,7 @@ private fun JokerButton(
                 } else if (text != null) {
                     Text(
                         text = text,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )

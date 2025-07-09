@@ -15,7 +15,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.projektwoche1.R
-import de.syntax_institut.projektwoche1.ui.components.NurFuerMich.TintedBackground
 import de.syntax_institut.projektwoche1.ui.theme.backgroundBlue
 
 @Composable

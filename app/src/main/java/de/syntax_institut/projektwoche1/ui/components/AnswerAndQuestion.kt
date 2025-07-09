@@ -32,7 +32,7 @@ fun AnswerAndQuestion(
     selectedAnswerKey: String?,
     answerConfirmed: Boolean,
     isAnswerCorrect: Boolean?,
-    onSelectAnswer: (String) -> Unit, // Callback für Antwortauswahl
+    onSelectAnswer: (String) -> Unit,
     onConfirmAnswer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -81,7 +81,7 @@ fun AnswerAndQuestion(
                         }
                     }
 
-                    answerKey == selectedAnswerKey -> Color(0xFF0056B3)
+                    answerKey == selectedAnswerKey -> Color(0xFFFFA500)
                     else -> Color(0xFF007BFF)
                 }
 
@@ -133,7 +133,7 @@ fun AnswerAndQuestion(
                 .padding(bottom = 16.dp),
             enabled = selectedAnswerKey != null && !answerConfirmed
         ) {
-            Text(text = "Antwort bestätigen", color = Color.White, fontSize = 20.sp)
+            Text(text = "Antwort überprüfen", color = Color.White, fontSize = 20.sp)
         }
     }
 }

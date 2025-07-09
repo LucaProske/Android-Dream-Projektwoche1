@@ -4,18 +4,15 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,11 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import de.syntax_institut.projektwoche1.data.GameRound
 import de.syntax_institut.projektwoche1.data.Level
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.syntax_institut.projektwoche1.data.DataSource
+import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 
 @Composable
 fun WinningLevelsDisplay(
@@ -52,7 +49,7 @@ fun WinningLevelsDisplay(
 
     Card(
         modifier = modifier
-            .width(170.dp),
+            .fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = cardBackgroundColor
         ),
@@ -62,7 +59,7 @@ fun WinningLevelsDisplay(
     ) {
         Column(
             modifier = Modifier
-                .padding(vertical = 8.dp)
+                .padding(vertical = 3.dp)
         ) {
             levels.forEach { level ->
                 val isCurrentLevel = level.levelNumber == gameRound.winningLevel
@@ -77,8 +74,8 @@ fun WinningLevelsDisplay(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(30.dp)
-                        .padding(vertical = 2.dp)
+                        .height(20.dp)
+                        .padding(vertical = 1.dp)
                 ) {
                     if (isCurrentLevel) {
                         Box(
@@ -101,16 +98,16 @@ fun WinningLevelsDisplay(
                         Text(
                             text = "${level.levelNumber} ",
                             color = textColor,
-                            fontSize = 14.sp,
+                            fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(0.3f)
+                            modifier = Modifier.weight(0.2f)
                         )
                         Text(
                             text = level.amount,
                             color = textColor,
-                            fontSize = 14.sp,
+                            fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(0.7f)
+                            modifier = Modifier.weight(0.8f)
                         )
                     }
                 }
@@ -123,7 +120,7 @@ fun WinningLevelsDisplay(
     @Preview(showBackground = true)
     @Composable
     fun PreviewWinningLevelsDisplay_Level5() {
-        MaterialTheme {
+        Projektwoche1Theme {
             WinningLevelsDisplay(
                 gameRound = DataSource.game.copy(winningLevel = 12, gameStarted = true),
                 levels = DataSource.levels

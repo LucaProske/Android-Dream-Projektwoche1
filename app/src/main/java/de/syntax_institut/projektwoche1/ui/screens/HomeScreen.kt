@@ -57,8 +57,6 @@ fun HomeScreen(
             )
 
         }
-
-
     }
 }
 

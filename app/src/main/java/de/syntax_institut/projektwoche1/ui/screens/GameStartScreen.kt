@@ -1,9 +1,7 @@
 package de.syntax_institut.projektwoche1.ui.screens
 
 import AnswerAndQuestion
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,16 +20,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -151,12 +148,30 @@ fun GameStartScreen(
                         answerConfirmed = answerConfirmed,
                         isAnswerCorrect = isAnswerCorrect,
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
-                        onConfirmAnswer = { gameViewModel.confirmAnswer() },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(0.4f)
+                            .weight(0.4f),
+                        confirmButton = {}
                     )
                 }
+            }
+        }
+        if (currentQuestion != null) {
+            Button(
+                onClick = { gameViewModel.confirmAnswer() },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .align(Alignment.BottomCenter),
+                enabled = selectedAnswerKey != null && !answerConfirmed
+            ) {
+                Text(
+                    text = "Antwort überprüfen",
+                    color = Color.White,
+                    fontSize = 20.sp
+                )
             }
         }
         AnimatedVisibility(

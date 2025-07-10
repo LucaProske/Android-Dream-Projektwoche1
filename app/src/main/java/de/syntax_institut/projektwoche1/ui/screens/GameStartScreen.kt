@@ -1,9 +1,7 @@
 package de.syntax_institut.projektwoche1.ui.screens
 
 import AnswerAndQuestion
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,16 +21,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -99,51 +97,85 @@ fun GameStartScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(0.40f),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
+                        .height(350.dp)
+                       // .weight(0.46f)
                 ) {
-                    JokerButtons(
-                        joker5050Available = gameRound.joker1 && !gameRound.joker1view,
-                        jokerAudienceAvailable = gameRound.joker2 && !gameRound.joker2view,
-                        jokerPhoneAvailable = gameRound.joker3 && !gameRound.joker3view,
-                        onUseJoker = { jokerType ->
-                            when (jokerType) {
-                                "50:50" -> gameViewModel.useJoker1_5050()
-                                "Audience" -> gameViewModel.useJoker2_Audience()
-                                "Phone" -> gameViewModel.useJoker3_Phone()
-                            }
-                        },
+                    Column(
                         modifier = Modifier
-                            .weight(0.3f)
-                            .padding(start = 8.dp, top = 16.dp, bottom = 16.dp, end = 8.dp)
-                    )
-
-                    if (showAudienceJokerDisplay) {
-                        AudienceJokerDisplay(
+                            .weight(0.65f)
+                            .fillMaxHeight(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        JokerButtons(
+                            joker5050Available = gameRound.joker1 && !gameRound.joker1view,
+                            jokerAudienceAvailable = gameRound.joker2 && !gameRound.joker2view,
+                            jokerPhoneAvailable = gameRound.joker3 && !gameRound.joker3view,
+                            onUseJoker = { jokerType ->
+                                when (jokerType) {
+                                    "50:50" -> gameViewModel.useJoker1_5050()
+                                    "Audience" -> gameViewModel.useJoker2_Audience()
+                                    "Phone" -> gameViewModel.useJoker3_Phone()
+                                }
+                            },
                             modifier = Modifier
-                                .weight(0.38f)
-                                .padding(horizontal = 8.dp, vertical = 10.dp)
+                                .fillMaxWidth()
+                                .padding(top = 16.dp, start = 8.dp, end = 8.dp)
                         )
-                    } else {
-                        Spacer(modifier = Modifier.weight(0.38f))
+
+                        Column(
+                            modifier = Modifier
+                                //.fillMaxWidth()
+                                .width(310.dp)
+                                .height(290.dp)
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                   // .fillMaxWidth()
+                                    .width(300.dp)
+                                    .height(125.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (showAudienceJokerDisplay) {
+                                    AudienceJokerDisplay(
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+
+                            Box(
+                                modifier = Modifier
+                                   // .fillMaxWidth()
+                                    .width(300.dp)
+                                    .height(125.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (showPhoneJokerDisplay) {
+                                    PhoneJokerDisplay(
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+                            Spacer(
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
+
 
                     WinningLevelsDisplay(
                         gameRound = gameRound,
                         levels = levels,
                         modifier = Modifier
-                            .weight(0.32f)
+                            .width(130.dp)
+                            .height(340.dp)
+                            .fillMaxHeight()
                             .padding(end = 16.dp, top = 16.dp, bottom = 10.dp, start = 8.dp)
                     )
                 }
-
-                if (showPhoneJokerDisplay) {
-                    PhoneJokerDisplay(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                    )
-                }
-
+Spacer(modifier = Modifier.weight(0.5f))
                 currentQuestion?.let {
                     AnswerAndQuestion(
                         currentQuestion = it,
@@ -151,12 +183,31 @@ fun GameStartScreen(
                         answerConfirmed = answerConfirmed,
                         isAnswerCorrect = isAnswerCorrect,
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
-                        onConfirmAnswer = { gameViewModel.confirmAnswer() },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(0.4f)
+                        .height(350.dp),
+                            //.weight(0.54f),
+                        confirmButton = {}
                     )
                 }
+            }
+        }
+        if (currentQuestion != null) {
+            Button(
+                onClick = { gameViewModel.confirmAnswer() },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .align(Alignment.BottomCenter),
+                enabled = selectedAnswerKey != null && !answerConfirmed
+            ) {
+                Text(
+                    text = "Antwort überprüfen",
+                    color = Color.White,
+                    fontSize = 20.sp
+                )
             }
         }
         AnimatedVisibility(

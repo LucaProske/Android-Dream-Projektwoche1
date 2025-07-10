@@ -1,9 +1,11 @@
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,21 +35,20 @@ fun AnswerAndQuestion(
     answerConfirmed: Boolean,
     isAnswerCorrect: Boolean?,
     onSelectAnswer: (String) -> Unit,
-    onConfirmAnswer: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    confirmButton: @Composable () -> Unit
 ) {
     Column(
         modifier = modifier
-            .fillMaxSize()
-            .background(Color.Black)
+            .fillMaxWidth()
+            .height(40.dp)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Bottom
     ) {
         Text(
             text = currentQuestion.questionText,
             color = Color.White,
-            fontSize = 22.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -59,17 +60,22 @@ fun AnswerAndQuestion(
                     )
                 )
                 .padding(20.dp)
-                .padding(bottom = 28.dp)
         )
+        Spacer(modifier = Modifier.height(16.dp))
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
+                .fillMaxWidth(),
+                //.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Top)
         ) {
             @Composable
-            fun AnswerButton(answerKey: String, answerText: String) {
+            fun AnswerButton(
+                answerKey: String,
+                answerText: String,
+                displayLetter: String,
+                modifier: Modifier = Modifier
+            ) {
                 val buttonColor = when {
                     answerConfirmed -> {
                         if (answerKey == currentQuestion.correctAnswer) {
@@ -92,48 +98,58 @@ fun AnswerAndQuestion(
                 Button(
                     onClick = { onSelectAnswer(answerKey) },
                     colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = 8.dp)
-                        .height(IntrinsicSize.Min),
+                    modifier = modifier
+                        //.height(IntrinsicSize.Min)
+                        .height(40.dp)
+                        .clip(RoundedCornerShape(8.dp)),
                     enabled = !answerConfirmed
                 ) {
-                    Text(
-                        text = answerText,
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        textAlign = TextAlign.Center
-                    )
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = displayLetter,
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier
+                                .align(Alignment.CenterStart)
+                                .padding(start = 8.dp)
+                        )
+                        Text(
+                            text = answerText,
+                            color = Color.White,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(horizontal = 24.dp)
+                        )
+                    }
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AnswerButton("answer1", "A: ${currentQuestion.answer1}")
-                AnswerButton("answer2", "B: ${currentQuestion.answer2}")
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                AnswerButton("answer3", "C: ${currentQuestion.answer3}")
-                AnswerButton("answer4", "D: ${currentQuestion.answer4}")
-            }
-        }
-
-        Button(
-            onClick = onConfirmAnswer,
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            enabled = selectedAnswerKey != null && !answerConfirmed
-        ) {
-            Text(text = "Antwort überprüfen", color = Color.White, fontSize = 20.sp)
+            AnswerButton(
+                answerKey = "answer1",
+                answerText = currentQuestion.answer1,
+                displayLetter = "A:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer2",
+                answerText = currentQuestion.answer2,
+                displayLetter = "B:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer3",
+                answerText = currentQuestion.answer3,
+                displayLetter = "C:",
+                modifier = Modifier.fillMaxWidth()
+            )
+            AnswerButton(
+                answerKey = "answer4",
+                answerText = currentQuestion.answer4,
+                displayLetter = "D:",
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
@@ -146,7 +162,7 @@ fun AnswerAndQuestionPreview() {
             id = 1,
             questionText = "Was ist die Hauptstadt von Frankreich?",
             answer1 = "Berlin",
-            answer2 = "Paris",
+            answer2 = "Paris ist eine sehr lange Antwort um zu testen ob es auch mit mehr Text funktioniert.",
             answer3 = "Rom",
             answer4 = "Madrid",
             correctAnswer = "answer2",
@@ -159,7 +175,11 @@ fun AnswerAndQuestionPreview() {
             answerConfirmed = false,
             isAnswerCorrect = null,
             onSelectAnswer = {},
-            onConfirmAnswer = {}
+            confirmButton = {
+                Button(onClick = {}) {
+                    Text("Antwort überprüfen")
+                }
+            }
         )
     }
 }

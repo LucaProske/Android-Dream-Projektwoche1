@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -40,22 +41,28 @@ fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
 
             ) {
+            Spacer(modifier.height(25.dp))
             Text(
-                "Herzlich Willkommen!",
+                "Herzlich Willkommen!\n" +
+                        "bei\n" +
+                        "Wer wird Millionär\n" +
+                        "für Arme",
                 fontSize = 35.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Bold,
                 color = Color.Black,
                 fontFamily = FontFamily.Cursive,
-                textDecoration = TextDecoration.Underline
-            )
-            Spacer(modifier.height(25.dp))
-            Image(
-                painter = painterResource(id = R.drawable.logo_wwmfa),
-                contentDescription = "Logo", modifier
-                    .padding(8.dp)
-                    .size(100.dp)
+                textAlign = TextAlign.Center
+  //              textDecoration = TextDecoration.Underline
 
             )
+            Spacer(modifier.height(25.dp))
+//            Image(
+//                painter = painterResource(id = R.drawable.logo_wwmfa),
+//                contentDescription = "Logo", modifier
+//                    .padding(8.dp)
+//                    .size(100.dp)
+//
+//            )
             GameRules(modifier)
         }
     }

@@ -59,6 +59,7 @@ fun GameStartScreen(
     val showAudienceJokerDisplay = gameViewModel.showAudienceJokerDisplay
     val showPhoneJokerDisplay = gameViewModel.showPhoneJokerDisplay
     val showAnswerFeedback = gameViewModel.showAnswerFeedback
+    val hiddenAnswerKeys = gameViewModel.hiddenAnswerKeys
 
     Box(modifier = Modifier.fillMaxSize()) {
         Background()
@@ -187,6 +188,7 @@ fun GameStartScreen(
                         answerConfirmed = answerConfirmed,
                         isAnswerCorrect = isAnswerCorrect,
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
+                        hiddenAnswerKeys = hiddenAnswerKeys,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(350.dp),

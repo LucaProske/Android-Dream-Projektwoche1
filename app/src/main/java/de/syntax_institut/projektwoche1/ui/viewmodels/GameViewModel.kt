@@ -41,6 +41,7 @@ class GameViewModel : ViewModel() {
     var showAnswerFeedback by mutableStateOf(false)
         private set
 
+    var hiddenAnswerKeys by mutableStateOf<List<String>>(emptyList())
 
     fun startGame() {
         _gameRound.value = _gameRound.value?.copy(
@@ -53,6 +54,7 @@ class GameViewModel : ViewModel() {
         )
         loadQuestionForCurrentLevel()
         resetJokerDisplayStates()
+        resetFiftyFiftyState()
     }
 
     fun resetGame() {
@@ -61,6 +63,7 @@ class GameViewModel : ViewModel() {
         resetAnswerState()
         resetJokerDisplayStates()
         showAnswerFeedback = false
+        resetFiftyFiftyState()
     }
 
     private fun loadQuestionForCurrentLevel() {
@@ -83,6 +86,7 @@ class GameViewModel : ViewModel() {
                 val nextQuestion = questionsForDifficulty.random(Random)
                 currentQuestion = nextQuestion
                 resetJokerDisplayStates()
+                resetFiftyFiftyState()
             } else {
                 _gameRound.value = currentRound.copy(isGameOver = true)
             }
@@ -111,6 +115,7 @@ class GameViewModel : ViewModel() {
                 if (!correct) {
                     _gameRound.value = _gameRound.value?.copy(isGameOver = true)
                     resetAnswerState()
+                    resetFiftyFiftyState()
                 } else {
                     _gameRound.value?.let { currentRound ->
                         val newWinningLevel = currentRound.winningLevel + 1
@@ -119,6 +124,7 @@ class GameViewModel : ViewModel() {
                         if (newWinningLevel > maxWinningLevel) {
                             _gameRound.value = currentRound.copy(isGameOver = true)
                             resetAnswerState()
+                            resetFiftyFiftyState()
                         } else {
                             loadQuestionForCurrentLevel()
                         }
@@ -132,28 +138,37 @@ class GameViewModel : ViewModel() {
         selectedAnswerKey = null
         answerConfirmed = false
         isAnswerCorrect = null
+        resetFiftyFiftyState()
     }
 
     private fun resetAnswerState() {
         selectedAnswerKey = null
         answerConfirmed = false
         isAnswerCorrect = null
+        resetFiftyFiftyState()
     }
 
     private fun resetJokerDisplayStates() {
         showAudienceJokerDisplay = false
         showPhoneJokerDisplay = false
     }
+    private fun resetFiftyFiftyState() {
+        hiddenAnswerKeys = emptyList()
+    }
 
     fun useJoker1_5050() {
         _gameRound.value?.let { currentRound ->
             if (currentRound.joker1 && !currentRound.joker1view && currentQuestion != null) {
-                _gameRound.value = currentRound.copy(joker1view = true, joker1 = false) // Joker als genutzt markieren
-                // Implementiere 50:50 Logik: Entferne zwei falsche Antworten
-                // Dies müsste auf `currentQuestion` angewendet werden,
-                // z.B. indem du eine Kopie des Questions-Objekts mit entfernten Antworten erstellst
-                // und es in `currentQuestion` speicherst.
-                // Für dieses Beispiel lassen wir es bei der Markierung als genutzt.
+                _gameRound.value = currentRound.copy(joker1view = true, joker1 = false)
+
+                val allAnswerKeys = listOf("answer1", "answer2", "answer3", "answer4")
+                val correctAnswerKey = currentQuestion!!.correctAnswer
+
+                val incorrectAnswerKeys = allAnswerKeys.filter { it != correctAnswerKey }
+
+                val answerToHide = incorrectAnswerKeys.shuffled().take(2)
+                hiddenAnswerKeys = answerToHide
+
                 Log.d("GameViewModel", "Joker 50:50 verwendet.")
             }
         }

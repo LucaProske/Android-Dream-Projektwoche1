@@ -32,6 +32,7 @@ fun AnswerAndQuestion(
     answerConfirmed: Boolean,
     isAnswerCorrect: Boolean?,
     onSelectAnswer: (String) -> Unit,
+    hiddenAnswerKeys: List<String>,
     modifier: Modifier = Modifier,
     confirmButton: @Composable () -> Unit
 ) {
@@ -73,7 +74,9 @@ fun AnswerAndQuestion(
                 displayLetter: String,
                 modifier: Modifier = Modifier
             ) {
+                val isHidden = hiddenAnswerKeys.contains(answerKey)
                 val buttonColor = when {
+                    isHidden -> Color.Gray.copy(alpha = 0.5f)
                     answerConfirmed -> {
                         if (answerKey == currentQuestion.correctAnswer) {
                             Color.Green
@@ -99,12 +102,12 @@ fun AnswerAndQuestion(
                         //.height(IntrinsicSize.Min)
                         .height(40.dp)
                         .clip(RoundedCornerShape(8.dp)),
-                    enabled = !answerConfirmed
+                    enabled = !answerConfirmed && !isHidden
                 ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = displayLetter,
-                            color = Color.White,
+                            color = if (isHidden) Color.Black.copy(alpha = 0.7f) else Color.White,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier
@@ -113,7 +116,7 @@ fun AnswerAndQuestion(
                         )
                         Text(
                             text = answerText,
-                            color = Color.White,
+                            color = if (isHidden) Color.Black.copy(alpha = 0.7f) else Color.White,
                             fontSize = 12.sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
@@ -166,12 +169,14 @@ fun AnswerAndQuestionPreview() {
             difficulty = 1,
             phoneJokerHint = "Paris ist eine wunderschöne Stadt an der Seine"
         )
+        val previewHiddenAnswerKeys = listOf("answer1", "answer3")
         AnswerAndQuestion(
             currentQuestion = dummyQuestion,
             selectedAnswerKey = "answer1",
             answerConfirmed = false,
             isAnswerCorrect = null,
             onSelectAnswer = {},
+            hiddenAnswerKeys = previewHiddenAnswerKeys ,
             confirmButton = {
                 Button(onClick = {}) {
                     Text("Antwort überprüfen")

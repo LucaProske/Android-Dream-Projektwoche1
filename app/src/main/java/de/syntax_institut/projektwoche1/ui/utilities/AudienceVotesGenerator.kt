@@ -3,36 +3,22 @@ package de.syntax_institut.projektwoche1.ui.utilities
 fun AudienceVotesGenerator(correctIndex: Int): List<Int> {
     val correct = (40..80).random()
     val remaining = 100 - correct
-    val otherVotes = List(3) { 0 }.toMutableList()
 
     val split1 = (0..remaining).random()
     val split2 = (0..(remaining - split1)).random()
     val split3 = remaining - split1 - split2
 
-    listOf(split1, split2, split3).shuffled().forEachIndexed { i, value ->
- //       val insertIndex = if (i >= correctIndex) i + 1 else i
-        otherVotes.add(i, value)
-    }
+    val otherVotes = mutableListOf(split1, split2, split3).shuffled()
+    val finalVotes = MutableList(4) { 0 }
+    var otherVoteIndex = 0
 
-    otherVotes.add(correctIndex, correct)
+    for (i in 0 until 4) {
+        if (i == correctIndex) {
+            finalVotes[i] = correct
+        } else {
+            finalVotes[i] = otherVotes[otherVoteIndex]
+            otherVoteIndex++
+        }
+    }
     return otherVotes
 }
-//fun generateAudienceVotes(correctIndex: Int): List<Int> {
-//    val correct = (40..80).random()
-//    val remaining = 100 - correct
-//    val splits = List(2) { (0..remaining).random() }.sorted()
-//    val first = splits[0]
-//    val second = splits[1] - splits[0]
-//    val third = remaining - splits[1]
-//
-//    val allVotes = mutableListOf<Int>()
-//    for (i in 0..3) {
-//        allVotes.add(
-//            when (i) {
-//                correctIndex -> correct
-//                else -> listOf(first, second, third).removeFirst()
-//            }
-//        )
-//    }
-//    return allVotes
-//}

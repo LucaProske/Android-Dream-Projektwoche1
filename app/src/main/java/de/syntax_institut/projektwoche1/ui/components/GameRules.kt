@@ -61,8 +61,8 @@ fun GameRules(
 //            )
             Text(
                 "Spielregeln",
-                fontSize = 35.sp,
-                fontWeight = FontWeight.Bold,
+                fontSize = 30.sp,
+                fontWeight = FontWeight.SemiBold,
 //                color = Color.Blue,
 //                fontFamily = FontFamily.Cursive,
             )
@@ -83,7 +83,7 @@ fun GameRules(
 //        Spacer(modifier.height(50.dp))
         Card(
             modifier
-                .height(500.dp)
+                .height(480.dp)
                 .fillMaxWidth()
                 .padding(8.dp)
                 .border(2.dp, titleStartColor, RoundedCornerShape(20.dp))
@@ -142,18 +142,13 @@ fun GameRules(
                         textAlign = TextAlign.Center
                     )
                 }
-
-
                 Text(
                     "Jede Frage hat vier mögliche Antworten. Wähle davon die Antwort, die du für richtig hältst. Mit dem Absenden Deiner Antwort legst Du Dich fest.\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
                     fontFamily = FontFamily.Serif,
-
-
-                    )
-
+                )
                 Row(
                     modifier
                         .fillMaxWidth()
@@ -169,19 +164,22 @@ fun GameRules(
                         textAlign = TextAlign.Center
                     )
                 }
-
-
                 Text(
-                    "Du hast verschiedene Joker, die Du bei schweren Fragen einsetzen kannst:\n" +
-                            "\uD83C\uDFAD   50:50-Joker - Zwei falsche Antworten fallen weg.\n" +
+                    "Du hast verschiedene Joker, die Du bei schweren Fragen einsetzen kannst:\n",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black,
+                    fontFamily = FontFamily.Serif,
+                )
+                Text(
+                    "\uD83C\uDFAD   50:50-Joker - Zwei Antworten bleiben übrig.\n" +
                             "\uD83D\uDC65   Publikums-Joker - Das Publikum stimmt ab.\n" +
                             "\uD83D\uDCDE   Telefon-Joker - Dir wird ein Tipp gegeben!\n",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
                     fontFamily = FontFamily.Serif,
-
-                    )
+                )
 
                 Row(
                     modifier

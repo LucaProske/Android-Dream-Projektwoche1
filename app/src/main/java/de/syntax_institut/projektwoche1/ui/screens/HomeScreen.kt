@@ -43,26 +43,24 @@ fun HomeScreen(
             ) {
             Spacer(modifier.height(25.dp))
             Text(
-                "Herzlich Willkommen!\n" +
-                        "bei\n" +
-                        "Wer wird Millionär\n" +
-                        "für Arme",
-                fontSize = 35.sp,
+                "Herzlich Willkommen!\n",
+//                        "bei\n" +
+//                        "Wer wird Millionär\n" +
+//                        "für Arme",
+                fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,
                 fontFamily = FontFamily.Cursive,
                 textAlign = TextAlign.Center
   //              textDecoration = TextDecoration.Underline
-
             )
-            Spacer(modifier.height(25.dp))
-//            Image(
-//                painter = painterResource(id = R.drawable.logo_wwmfa),
-//                contentDescription = "Logo", modifier
-//                    .padding(8.dp)
-//                    .size(100.dp)
-//
-//            )
+   //         Spacer(modifier.height(10.dp))
+            Image(
+                painter = painterResource(id = R.drawable.logo_wwmfa),
+                contentDescription = "Logo", modifier
+                    .padding(8.dp)
+                    .size(150.dp)
+            )
             GameRules(modifier)
         }
     }

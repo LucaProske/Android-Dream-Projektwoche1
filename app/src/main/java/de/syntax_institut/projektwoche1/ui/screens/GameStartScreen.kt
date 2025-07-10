@@ -98,7 +98,7 @@ fun GameStartScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(350.dp)
-                       // .weight(0.46f)
+                    // .weight(0.46f)
                 ) {
                     Column(
                         modifier = Modifier
@@ -133,7 +133,7 @@ fun GameStartScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                   // .fillMaxWidth()
+                                    // .fillMaxWidth()
                                     .width(300.dp)
                                     .height(125.dp),
                                 contentAlignment = Alignment.Center
@@ -147,7 +147,7 @@ fun GameStartScreen(
 
                             Box(
                                 modifier = Modifier
-                                   // .fillMaxWidth()
+                                    // .fillMaxWidth()
                                     .width(300.dp)
                                     .height(125.dp),
                                 contentAlignment = Alignment.Center
@@ -175,7 +175,7 @@ fun GameStartScreen(
                             .padding(end = 16.dp, top = 16.dp, bottom = 10.dp, start = 8.dp)
                     )
                 }
-Spacer(modifier = Modifier.weight(0.5f))
+                Spacer(modifier = Modifier.weight(0.5f))
                 currentQuestion?.let {
                     AnswerAndQuestion(
                         currentQuestion = it,
@@ -185,8 +185,8 @@ Spacer(modifier = Modifier.weight(0.5f))
                         onSelectAnswer = { answerKey -> gameViewModel.selectAnswer(answerKey) },
                         modifier = Modifier
                             .fillMaxWidth()
-                        .height(350.dp),
-                            //.weight(0.54f),
+                            .height(350.dp),
+                        //.weight(0.54f),
                         confirmButton = {}
                     )
                 }

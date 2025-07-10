@@ -20,5 +20,5 @@ fun AudienceVotesGenerator(correctIndex: Int): List<Int> {
             otherVoteIndex++
         }
     }
-    return otherVotes
+    return finalVotes
 }

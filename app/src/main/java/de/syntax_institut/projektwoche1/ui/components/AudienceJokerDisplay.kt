@@ -38,13 +38,6 @@ fun AudienceJokerDisplay(
     question: Question,
     modifier: Modifier = Modifier
 ) {
-    val answers = listOf(
-        question.answer1,
-        question.answer2,
-        question.answer3,
-        question.answer4
-    )
-
     val answerKeyToIndex = mapOf(
         "answer1" to 0,
         "answer2" to 1,
@@ -53,22 +46,12 @@ fun AudienceJokerDisplay(
     )
 
     val correctIndex = answerKeyToIndex[question.correctAnswer] ?: 0
-
-//    val correctIndex = when (question.correctAnswer) {
-//        "answer1" -> 0
-//        "answer2" -> 1
-//        "answer3" -> 2
-//        "answer4" -> 3
-//        else -> 0
-//    }
-
     val audienceVotes = remember { AudienceVotesGenerator(correctIndex) }
-
     val barColors = listOf(Color.Blue, Color.Green, Color.Cyan, Color.Magenta)
     val labels = listOf("A", "B", "C", "D")
 
     Card(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.6f)),
         border = BorderStroke(2.dp, Color(0xFFFFA500).copy(alpha = 0.4f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -86,7 +69,7 @@ fun AudienceJokerDisplay(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 40.dp, end = 16.dp, bottom = 16.dp, top = 8.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 8.dp),
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {

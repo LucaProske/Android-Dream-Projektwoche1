@@ -18,15 +18,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.sp
 
 
-
-
-
 @Composable
 fun PhoneJokerDisplay(modifier: Modifier = Modifier, phoneJokerHint: String) {
     Card(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .fillMaxWidth(),
+//                  .padding(horizontal = 16.dp, vertical = 8.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.6f)),
         border = BorderStroke(2.dp, Color(0xFFFFA500).copy(alpha = 0.4f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -38,7 +35,7 @@ fun PhoneJokerDisplay(modifier: Modifier = Modifier, phoneJokerHint: String) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Telefonjoker:",
+                text = "Telefonjoker",
                 color = Color.Black,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold

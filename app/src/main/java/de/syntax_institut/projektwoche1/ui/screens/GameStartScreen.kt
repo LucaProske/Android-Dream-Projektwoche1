@@ -83,8 +83,9 @@ fun GameStartScreen(
                         .padding(bottom = 32.dp)
                 )
                 Text(
-                    text = "Bereit, Millionär zu werden?",
-                    style = MaterialTheme.typography.headlineSmall,
+                    text = "Bist Du bereit,\nMillionär zu werden?",
+                 //   horizontalAlignment = Alignment.CenterHorizontally,
+                    style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onPrimary
                 )
                 Spacer(modifier = Modifier.height(16.dp))

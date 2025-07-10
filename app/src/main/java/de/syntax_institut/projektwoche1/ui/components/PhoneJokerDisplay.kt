@@ -1,5 +1,6 @@
 package de.syntax_institut.projektwoche1.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,14 +15,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.sp
+
+
+
+
 
 @Composable
-fun PhoneJokerDisplay(modifier: Modifier = Modifier) {
+fun PhoneJokerDisplay(modifier: Modifier = Modifier, phoneJokerHint: String) {
     Card(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFADD8E6).copy(alpha = 0.9f)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.6f)),
+        border = BorderStroke(2.dp, Color(0xFFFFA500).copy(alpha = 0.4f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
@@ -33,13 +40,13 @@ fun PhoneJokerDisplay(modifier: Modifier = Modifier) {
             Text(
                 text = "Telefonjoker:",
                 color = Color.Black,
-                fontSize = 18.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Experte sagt: 'Ich glaube, es ist Antwort B.'",
-                color = Color.Black,
-                fontSize = 16.sp
+                text = phoneJokerHint,
+                color = Color(0xFFFFFFFF).copy(alpha = 0.8f),
+                fontSize = 10.sp
             )
         }
     }
@@ -49,5 +56,5 @@ fun PhoneJokerDisplay(modifier: Modifier = Modifier) {
 @Composable
 private fun PhoneJokerDisplayPreview() {
     // Use Theme here
-    PhoneJokerDisplay()
+    PhoneJokerDisplay(phoneJokerHint = "Experte sagt: 'Ich glaube, es ist Antwort B.'")
 }

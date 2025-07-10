@@ -155,9 +155,10 @@ fun GameStartScreen(
                                     .height(125.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (showPhoneJokerDisplay) {
+                                if (showPhoneJokerDisplay && currentQuestion != null) {
                                     PhoneJokerDisplay(
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
+                                        phoneJokerHint = currentQuestion.phoneJokerHint
                                     )
                                 }
                             }

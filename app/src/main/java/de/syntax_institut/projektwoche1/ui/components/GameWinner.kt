@@ -36,16 +36,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import de.syntax_institut.projektwoche1.R
 import de.syntax_institut.projektwoche1.ui.theme.finishTitleColor
+import de.syntax_institut.projektwoche1.ui.viewmodels.GameViewModel
 import kotlinx.coroutines.delay
 
 
 @Composable
 fun GameWinner(
     modifier: Modifier = Modifier,
+    gameViewModel: GameViewModel = viewModel(),
 ) {
     var rotation by remember { mutableFloatStateOf(0f) }
+
 
 
     LaunchedEffect(Unit) {
@@ -74,7 +78,7 @@ fun GameWinner(
 
             Text(
                 text = "GEWONNEN!",
-                fontSize = 40.sp, color = finishTitleColor, fontWeight = FontWeight.ExtraBold
+                fontSize = 40.sp, color = Color(0xFFFFA500), fontWeight = FontWeight.ExtraBold
             )
             Row(
                 modifier.fillMaxWidth(),
@@ -111,7 +115,7 @@ fun GameWinner(
 
 
             IconButton(
-                onClick = {},
+                onClick = {gameViewModel.resetGame()},
 
                 modifier
                     .background(finishTitleColor, shape = RoundedCornerShape(360.dp))

@@ -49,13 +49,14 @@ fun GameWinner(
     gameViewModel: GameViewModel = viewModel(),
 ) {
     var rotation by remember { mutableFloatStateOf(0f) }
-
+    var rotationcoin by remember { mutableFloatStateOf(0f) }
 
 
     LaunchedEffect(Unit) {
         while (true) {
             delay(16)
             rotation += 2f
+            rotation -= 2f
         }
     }
 
@@ -88,7 +89,7 @@ fun GameWinner(
                     painter = painterResource(id = R.drawable.eurocoin),
                     contentDescription = "game winner", modifier
                         .graphicsLayer {
-                            rotationY = rotation
+                            rotationY = rotationcoin
                         }
                 )
 
@@ -96,7 +97,7 @@ fun GameWinner(
                     painter = painterResource(id = R.drawable.eurocoin),
                     contentDescription = "game winner", modifier
                         .graphicsLayer {
-                            rotationY = rotation
+                            rotationY = rotationcoin
                         }
                 )
 

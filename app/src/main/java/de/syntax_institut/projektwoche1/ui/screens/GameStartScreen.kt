@@ -143,9 +143,12 @@ fun GameStartScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (showAudienceJokerDisplay) {
-                                    AudienceJokerDisplay(
-                                        modifier = Modifier.fillMaxSize()
-                                    )
+                                    if (currentQuestion != null) {
+                                        AudienceJokerDisplay(
+                                            modifier = Modifier.fillMaxSize(),
+                                            question = currentQuestion
+                                        )
+                                    }
                                 }
                             }
 

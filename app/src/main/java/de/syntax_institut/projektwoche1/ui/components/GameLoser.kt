@@ -29,13 +29,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import de.syntax_institut.projektwoche1.R
 import de.syntax_institut.projektwoche1.ui.theme.finishTitleColor
+import de.syntax_institut.projektwoche1.ui.viewmodels.GameViewModel
 import kotlinx.coroutines.delay
 
 @Composable
 fun GameLoser(
     modifier: Modifier = Modifier,
+    gameViewModel: GameViewModel = viewModel(),
 ) {
     var rotation by remember { mutableFloatStateOf(0f) }
 
@@ -80,14 +83,14 @@ fun GameLoser(
             )
 
             Text(
-                text = "Gib dich nicht auf,\n versuchs nochmal!",
+                text = "Gib nicht auf,\n versuchs nochmal!",
                 fontSize = 25.sp,
                 color = Color.White,
                 textAlign = TextAlign.Center
             )
 
             IconButton(
-                onClick = {},
+                onClick = { gameViewModel.resetGame() },
 
                 modifier
                     .background(finishTitleColor, shape = RoundedCornerShape(360.dp))

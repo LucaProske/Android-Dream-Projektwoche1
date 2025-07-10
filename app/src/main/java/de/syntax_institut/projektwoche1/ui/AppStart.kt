@@ -2,6 +2,7 @@ package de.syntax_institut.projektwoche1.ui
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -14,8 +15,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -37,7 +40,7 @@ fun AppStart() {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
-            NavigationBar {
+            NavigationBar(modifier = Modifier.height(100.dp)) {
                 TabItem.entries.forEach { tabItem ->
                     NavigationBarItem(
                         selected = selectedTab == tabItem,
@@ -46,7 +49,7 @@ fun AppStart() {
                             Icon(
                                 painter = painterResource(tabItem.iconResId),
                                 null,
-                                )
+                            )
                         },
                         label = {
                             Text(tabItem.tabTitle)

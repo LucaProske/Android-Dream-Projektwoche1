@@ -90,10 +90,17 @@ fun GameStartScreen(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
-                    onClick = { gameViewModel.startGame() },
+                    onClick = { gameViewModel.startGame("ios") },
                     modifier = Modifier.padding(bottom = 64.dp)
                 ) {
-                    Text("Spiel starten")
+                    Text("Spiel starten (IOS)")
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Button(
+                    onClick = { gameViewModel.startGame("android") },
+                    modifier = Modifier.padding(bottom = 64.dp)
+                ) {
+                    Text("Spiel starten (Android)")
                 }
             }
         } else {

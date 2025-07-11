@@ -23,7 +23,8 @@ class QuizViewModel : ViewModel() {
             joker2view = false,
             joker3 = false,
             joker3view = false,
-            isGameOver = false
+            isGameOver = false,
+            gameTyp = ""
         )
     )
         private set
@@ -48,7 +49,8 @@ class QuizViewModel : ViewModel() {
             joker2view = false,
             joker3 = false,
             joker3view = false,
-            isGameOver = false
+            isGameOver = false,
+            gameTyp = ""
         )
         loadQuestionForCurrentLevel()
     }
@@ -140,7 +142,8 @@ class QuizViewModel : ViewModel() {
             joker2view = false,
             joker3 = false,
             joker3view = false,
-            isGameOver = false
+            isGameOver = false,
+            gameTyp = ""
         )
         startGame()
         Log.d("QuizViewModel", "Spiel zurückgesetzt.")

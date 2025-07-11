@@ -54,9 +54,6 @@ fun AnimatedIcon(
         label = "color"
     )
     Box(
-        //   Image(
-        //       painter = painterResource(id = iconResId),
-        //       contentDescription = contentDescription,
         modifier = Modifier
             .padding(padding)
             .size(size)
@@ -65,7 +62,6 @@ fun AnimatedIcon(
             .graphicsLayer {
                 rotationZ = rotationAngle
             }
-            //           .background(backgroundColor, shape = CircleShape)
             .clickable {
                 if (enableAnimation) {
                     isToggled = !isToggled
@@ -103,7 +99,6 @@ private fun AnimatedIconPreview() {
 private fun AnimatedIconPreviewGallery() {
     Column(
         modifier = Modifier
- //           .fillMaxWidth()
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally

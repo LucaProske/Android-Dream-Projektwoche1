@@ -1,7 +1,6 @@
 package de.syntax_institut.projektwoche1.ui.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -19,15 +18,17 @@ import de.syntax_institut.projektwoche1.ui.theme.backgroundBlue
 
 @Composable
 fun Background(
- ) {
+) {
     Box(
-    modifier = Modifier.
-    fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
         Image(
             painter = painterResource(id = R.drawable.backgroundfoto),
             contentDescription = "Hintergrundbild",
-            modifier = Modifier.fillMaxSize().blur(13.dp).alpha(.8f),
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(13.dp)
+                .alpha(.8f),
             contentScale = ContentScale.Crop,
             colorFilter = ColorFilter.tint(backgroundBlue, BlendMode.Multiply)
         )

@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,24 +85,25 @@ fun GameStartScreen(
                 )
                 Text(
                     text = "Bist Du bereit,\nMillionär zu werden?",
-                 //   horizontalAlignment = Alignment.CenterHorizontally,
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onPrimary
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(bottom = 16.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
-                    onClick = { gameViewModel.startGame("ios") },
-                    modifier = Modifier.padding(bottom = 64.dp)
+                    onClick = { gameViewModel.startGame("android") },
                 ) {
-                    Text("Spiel starten (IOS)")
+                    Text("Spiel starten (Kotlin)")
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
-                    onClick = { gameViewModel.startGame("android") },
-                    modifier = Modifier.padding(bottom = 64.dp)
+                    onClick = { gameViewModel.startGame("ios") },
+                    modifier = Modifier.padding(bottom = 8.dp)
                 ) {
-                    Text("Spiel starten (Android)")
+                    Text("Spiel starten (Swift)")
                 }
+
             }
         } else {
             //Spiel ist gestartet
@@ -110,7 +112,6 @@ fun GameStartScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(350.dp)
-                    //.weight(0.46f)
                 ) {
                     Column(
                         modifier = Modifier
@@ -136,7 +137,6 @@ fun GameStartScreen(
 
                         Column(
                             modifier = Modifier
-                                //.fillMaxWidth()
                                 .width(310.dp)
                                 .height(290.dp)
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -145,7 +145,6 @@ fun GameStartScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    // .fillMaxWidth()
                                     .width(300.dp)
                                     .height(125.dp),
                                 contentAlignment = Alignment.Center
@@ -162,7 +161,6 @@ fun GameStartScreen(
 
                             Box(
                                 modifier = Modifier
-                                    // .fillMaxWidth()
                                     .width(300.dp)
                                     .height(125.dp),
                                 contentAlignment = Alignment.Center
@@ -191,7 +189,6 @@ fun GameStartScreen(
                             .padding(end = 16.dp, top = 16.dp, bottom = 10.dp, start = 8.dp)
                     )
                 }
-              //  Spacer(modifier = Modifier.weight(0.5f))
                 currentQuestion?.let {
                     AnswerAndQuestion(
                         currentQuestion = it,
@@ -203,65 +200,64 @@ fun GameStartScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(350.dp),
-                        //.weight(0.44f),
                         confirmButton = {}
                     )
                 }
             }
 
             if (currentQuestion != null) {
-                    Button(
-                        onClick = { gameViewModel.confirmAnswer() },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(40.dp)
-                            .padding(horizontal = 16.dp)
-                            .align(Alignment.BottomCenter),
-                        enabled = selectedAnswerKey != null && !answerConfirmed
-                    ) {
-                        Text(
-                            text = "Antwort überprüfen",
-                            color = Color.White,
-                            fontSize = 20.sp
-                        )
-                    }
-                }
-
-            }
-            AnimatedVisibility(
-                visible = showAnswerFeedback,
-                enter = fadeIn(animationSpec = tween(500)) + scaleIn(animationSpec = tween(500)),
-                exit = fadeOut(animationSpec = tween(500)) + scaleOut(animationSpec = tween(500)),
-                modifier = Modifier.align(Alignment.Center)
-            ) {
-                val text = if (isAnswerCorrect == true) "RICHTIG!" else "FALSCH!"
-                val color = if (isAnswerCorrect == true) Color.Green else Color.Red
-                Text(
-                    text = text,
-                    fontSize = 60.sp,
-                    fontWeight = FontWeight.Black,
-                    color = color,
+                Button(
+                    onClick = { gameViewModel.confirmAnswer() },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF28A745)),
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
-                        .background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
-                        .padding(horizontal = 32.dp, vertical = 16.dp)
-                )
-                DisposableEffect(Unit) {
-                    onDispose {
-                        if (isAnswerCorrect == true && !gameRound.isGameOver) {
-                            gameViewModel.resetAnswerStateForNextQuestion()
-                        }
+                        .fillMaxWidth()
+                        .height(40.dp)
+                        .padding(horizontal = 16.dp)
+                        .align(Alignment.BottomCenter),
+                    enabled = selectedAnswerKey != null && !answerConfirmed
+                ) {
+                    Text(
+                        text = "Antwort überprüfen",
+                        color = Color.White,
+                        fontSize = 20.sp
+                    )
+                }
+            }
+
+        }
+        AnimatedVisibility(
+            visible = showAnswerFeedback,
+            enter = fadeIn(animationSpec = tween(500)) + scaleIn(animationSpec = tween(500)),
+            exit = fadeOut(animationSpec = tween(500)) + scaleOut(animationSpec = tween(500)),
+            modifier = Modifier.align(Alignment.Center)
+        ) {
+            val text = if (isAnswerCorrect == true) "RICHTIG!" else "FALSCH!"
+            val color = if (isAnswerCorrect == true) Color.Green else Color.Red
+            Text(
+                text = text,
+                fontSize = 60.sp,
+                fontWeight = FontWeight.Black,
+                color = color,
+                modifier = Modifier
+                    .background(Color.Black.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
+                    .padding(horizontal = 32.dp, vertical = 16.dp)
+            )
+            DisposableEffect(Unit) {
+                onDispose {
+                    if (isAnswerCorrect == true && !gameRound.isGameOver) {
+                        gameViewModel.resetAnswerStateForNextQuestion()
                     }
                 }
             }
         }
     }
+}
 
-    @Preview(showBackground = true)
-    @Composable
-    private fun GameStartScreenPreview() {
-        MaterialTheme {
-            GameStartScreen()
-        }
+@Preview(showBackground = true)
+@Composable
+private fun GameStartScreenPreview() {
+    MaterialTheme {
+        GameStartScreen()
     }
+}

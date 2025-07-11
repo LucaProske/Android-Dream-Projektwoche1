@@ -29,11 +29,12 @@ import de.syntax_institut.projektwoche1.ui.screens.GameStartScreen
 import de.syntax_institut.projektwoche1.ui.screens.HomeScreen
 import de.syntax_institut.projektwoche1.ui.theme.Projektwoche1Theme
 
-/**
- *
- */
+
 @SuppressLint("RestrictedApi")
 @Composable
+        /**
+         * @param
+         */
 fun AppStart() {
     val navController = rememberNavController()
     var selectedTab by rememberSaveable { mutableStateOf(TabItem.HOME) }

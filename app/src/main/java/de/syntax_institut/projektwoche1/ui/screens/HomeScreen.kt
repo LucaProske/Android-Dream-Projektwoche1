@@ -17,7 +17,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,17 +43,12 @@ fun HomeScreen(
             Spacer(modifier.height(25.dp))
             Text(
                 "Herzlich Willkommen!\n",
-//                        "bei\n" +
-//                        "Wer wird Millionär\n" +
-//                        "für Arme",
                 fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,
                 fontFamily = FontFamily.Cursive,
                 textAlign = TextAlign.Center
-  //              textDecoration = TextDecoration.Underline
             )
-   //         Spacer(modifier.height(10.dp))
             Image(
                 painter = painterResource(id = R.drawable.logo_wwmfa),
                 contentDescription = "Logo", modifier

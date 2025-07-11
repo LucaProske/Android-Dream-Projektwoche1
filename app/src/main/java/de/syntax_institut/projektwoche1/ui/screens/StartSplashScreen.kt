@@ -13,8 +13,9 @@ import de.syntax_institut.projektwoche1.ui.AppStart
 import kotlinx.coroutines.delay
 
 @Composable
-fun StartSplashScreen(modifier: Modifier=Modifier) {
+fun StartSplashScreen() {
     var showSplash by remember { mutableStateOf(true) }
+
 
 
     if (showSplash) {
@@ -33,6 +34,6 @@ fun StartSplashScreen(modifier: Modifier=Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun StartSplashScreenPreview() {
-    // Use Theme here
+
     StartSplashScreen()
 }

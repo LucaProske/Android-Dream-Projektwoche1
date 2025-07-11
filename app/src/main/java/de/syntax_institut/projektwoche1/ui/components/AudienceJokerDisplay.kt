@@ -23,15 +23,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.times
 import de.syntax_institut.projektwoche1.R
 import de.syntax_institut.projektwoche1.data.Question
 import de.syntax_institut.projektwoche1.ui.utilities.AudienceVotesGenerator
@@ -50,19 +47,12 @@ fun AudienceJokerDisplay(
 
     val correctIndex = answerKeyToIndex[question.correctAnswer] ?: 0
     val audienceVotes = remember { AudienceVotesGenerator(correctIndex) }
-    val barGradientBrush = remember {
-        Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFFFFA500),
-                Color(0xFF8A2BE2),
-            )
-        )
-    }
+    val barColors = listOf(Color.Blue, Color.Green, Color.Cyan, Color.Magenta)
     val labels = listOf("A", "B", "C", "D")
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.8f)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.6f)),
         border = BorderStroke(2.dp, Color(0xFFFFA500).copy(alpha = 0.4f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
@@ -73,22 +63,17 @@ fun AudienceJokerDisplay(
                 modifier = Modifier
                     .padding(8.dp)
                     .size(24.dp)
-                    .align(Alignment.TopStart),
-                colorFilter = ColorFilter.tint(Color.White)
-
+                    .align(Alignment.TopStart)
             )
 
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 12.dp, top = 12.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 8.dp),
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                val maxBarHeight = 80.dp
                 audienceVotes.forEachIndexed { index, percent ->
-                    val barHeight = (percent / 100f) * maxBarHeight
-
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Bottom,
@@ -96,10 +81,10 @@ fun AudienceJokerDisplay(
                     ) {
                         Box(
                             modifier = Modifier
-                                .height(barHeight)
+                                .height((percent * 1.0).dp)
                                 .width(20.dp)
-                                .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
-                                .background(barGradientBrush)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(barColors[index])
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(

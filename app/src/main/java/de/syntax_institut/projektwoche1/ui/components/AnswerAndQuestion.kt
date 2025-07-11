@@ -63,7 +63,6 @@ fun AnswerAndQuestion(
         Column(
             modifier = Modifier
                 .fillMaxWidth(),
-                //.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Top)
         ) {
@@ -99,7 +98,6 @@ fun AnswerAndQuestion(
                     onClick = { onSelectAnswer(answerKey) },
                     colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
                     modifier = modifier
-                        //.height(IntrinsicSize.Min)
                         .height(40.dp)
                         .clip(RoundedCornerShape(8.dp)),
                     enabled = !answerConfirmed && !isHidden
@@ -176,7 +174,7 @@ fun AnswerAndQuestionPreview() {
             answerConfirmed = false,
             isAnswerCorrect = null,
             onSelectAnswer = {},
-            hiddenAnswerKeys = previewHiddenAnswerKeys ,
+            hiddenAnswerKeys = previewHiddenAnswerKeys,
             confirmButton = {
                 Button(onClick = {}) {
                     Text("Antwort überprüfen")

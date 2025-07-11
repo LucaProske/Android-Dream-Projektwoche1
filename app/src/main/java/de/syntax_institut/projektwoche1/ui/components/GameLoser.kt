@@ -42,7 +42,6 @@ fun GameLoser(
 ) {
     var rotation by remember { mutableFloatStateOf(0f) }
 
-
     LaunchedEffect(Unit) {
         while (true) {
             delay(16)
@@ -50,12 +49,10 @@ fun GameLoser(
         }
     }
 
-
     Box(
         modifier.fillMaxSize()
     ) {
         Background()
-
 
         Column(
             modifier = modifier.fillMaxSize(),
@@ -64,14 +61,12 @@ fun GameLoser(
 
         ) {
 
-
             Text(
                 text = "GAME OVER",
                 fontSize = 40.sp,
                 color = Color.Red,
                 fontWeight = FontWeight.ExtraBold
             )
-
 
             Image(
                 painter = painterResource(id = R.drawable.game_looser),
@@ -97,7 +92,7 @@ fun GameLoser(
                     .size(70.dp)
                     .border(
                         2.dp, Color.Black, RoundedCornerShape(360.dp),
-                        )
+                    )
             ) {
                 Icon(
                     modifier = modifier.size(50.dp),

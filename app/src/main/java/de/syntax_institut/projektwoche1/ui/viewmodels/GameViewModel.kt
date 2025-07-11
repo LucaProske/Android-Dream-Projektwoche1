@@ -159,6 +159,7 @@ class GameViewModel : ViewModel() {
         showAudienceJokerDisplay = false
         showPhoneJokerDisplay = false
     }
+
     private fun resetFiftyFiftyState() {
         hiddenAnswerKeys = emptyList()
     }
@@ -184,7 +185,10 @@ class GameViewModel : ViewModel() {
     fun useJoker2_Audience() {
         _gameRound.value?.let { currentRound ->
             if (currentRound.joker2 && !currentRound.joker2view) {
-                _gameRound.value = currentRound.copy(joker2view = true, joker2 = false) // Joker als genutzt markieren
+                _gameRound.value = currentRound.copy(
+                    joker2view = true,
+                    joker2 = false
+                ) // Joker als genutzt markieren
                 showAudienceJokerDisplay = true // Anzeige aktivieren
                 Log.d("GameViewModel", "Joker Publikum verwendet.")
             }
@@ -194,7 +198,10 @@ class GameViewModel : ViewModel() {
     fun useJoker3_Phone() {
         _gameRound.value?.let { currentRound ->
             if (currentRound.joker3 && !currentRound.joker3view) {
-                _gameRound.value = currentRound.copy(joker3view = true, joker3 = false) // Joker als genutzt markieren
+                _gameRound.value = currentRound.copy(
+                    joker3view = true,
+                    joker3 = false
+                ) // Joker als genutzt markieren
                 showPhoneJokerDisplay = true // Anzeige aktivieren
                 Log.d("GameViewModel", "Joker Telefon verwendet.")
             }

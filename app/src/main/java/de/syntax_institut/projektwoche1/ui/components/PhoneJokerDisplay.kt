@@ -31,7 +31,7 @@ fun PhoneJokerDisplay(modifier: Modifier = Modifier, phoneJokerHint: String) {
         modifier = modifier
             .fillMaxWidth()
                  .padding(vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.6f)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF000080).copy(alpha = 0.8f)),
         border = BorderStroke(2.dp, Color(0xFFFFA500).copy(alpha = 0.4f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {

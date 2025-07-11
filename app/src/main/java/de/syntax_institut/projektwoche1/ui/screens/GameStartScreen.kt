@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.syntax_institut.projektwoche1.data.DataSource
 import de.syntax_institut.projektwoche1.ui.components.AudienceJokerDisplay
-import de.syntax_institut.projektwoche1.ui.components.AudienceJokerDisplayHeiko
 import de.syntax_institut.projektwoche1.ui.components.Background
 import de.syntax_institut.projektwoche1.ui.components.GameLoser
 import de.syntax_institut.projektwoche1.ui.components.GameWinner
@@ -91,10 +90,17 @@ fun GameStartScreen(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
-                    onClick = { gameViewModel.startGame() },
+                    onClick = { gameViewModel.startGame("ios") },
                     modifier = Modifier.padding(bottom = 64.dp)
                 ) {
-                    Text("Spiel starten")
+                    Text("Spiel starten (IOS)")
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Button(
+                    onClick = { gameViewModel.startGame("android") },
+                    modifier = Modifier.padding(bottom = 64.dp)
+                ) {
+                    Text("Spiel starten (Android)")
                 }
             }
         } else {
@@ -146,7 +152,7 @@ fun GameStartScreen(
                             ) {
                                 if (showAudienceJokerDisplay) {
                                     if (currentQuestion != null) {
-                                        AudienceJokerDisplayHeiko(
+                                        AudienceJokerDisplay(
                                             modifier = Modifier.fillMaxSize(),
                                             question = currentQuestion
                                         )

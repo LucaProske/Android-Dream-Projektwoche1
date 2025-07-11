@@ -43,14 +43,15 @@ class GameViewModel : ViewModel() {
 
     var hiddenAnswerKeys by mutableStateOf<List<String>>(emptyList())
 
-    fun startGame() {
+    fun startGame(gameTyp: String) {
         _gameRound.value = _gameRound.value?.copy(
             gameStarted = true,
             winningLevel = 1,
             isGameOver = false,
             joker1 = true, joker1view = false,
             joker2 = true, joker2view = false,
-            joker3 = true, joker3view = false
+            joker3 = true, joker3view = false,
+            gameTyp = gameTyp
         )
         loadQuestionForCurrentLevel()
         resetJokerDisplayStates()
@@ -79,8 +80,14 @@ class GameViewModel : ViewModel() {
                 return
             }
 
-            val questionsForDifficulty = DataSource.questionsList
-                .filter { it.difficulty == targetDifficulty }
+            val questionsForDifficulty: List<Question>
+            if (currentRound.gameTyp == "android") {
+                questionsForDifficulty = DataSource.questionsList
+                    .filter { it.difficulty == targetDifficulty }
+            } else {
+                questionsForDifficulty = DataSource.questionsListIos
+                    .filter { it.difficulty == targetDifficulty }
+            }
 
             if (questionsForDifficulty.isNotEmpty()) {
                 val nextQuestion = questionsForDifficulty.random(Random)

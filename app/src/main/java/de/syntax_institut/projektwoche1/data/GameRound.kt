@@ -9,5 +9,6 @@ data class GameRound(
     val joker2view: Boolean,
     val joker3: Boolean,
     val joker3view: Boolean,
-    val isGameOver: Boolean
+    val isGameOver: Boolean,
+    val gameTyp: String
 )

@@ -12,7 +12,8 @@ object DataSource {
             joker2view = false,
             joker3 = true,
             joker3view = false,
-            isGameOver = false
+            isGameOver = false,
+            gameTyp = ""
         )
 
     val levels = listOf(
@@ -1712,6 +1713,178 @@ object DataSource {
             answer4 = "Nur Android-Entwicklung",
             correctAnswer = "answer1",
             phoneJokerHint = "API möglicherweise nicht stabil."
+        )
+    )
+
+
+    val questionsListIos = listOf(
+        // Stufe 1 (Sehr einfach)
+        Question(
+            id = 1,
+            difficulty = 1,
+            questionText = "IOS-Frage?",
+            answer1 = "var",
+            answer2 = "val",
+            answer3 = "const",
+            answer4 = "let",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Denke an 'value' oder 'final'."
+        ),
+        Question(
+            id = 2,
+            difficulty = 2,
+            questionText = "Wie wird eine Funktion definiert?",
+            answer1 = "function",
+            answer2 = "func",
+            answer3 = "fun",
+            answer4 = "def",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Es ist eine Kurzform von 'function'."
+        ),
+        Question(
+            id = 3,
+            difficulty = 3,
+            questionText = "Welcher Operator wird für String-Verkettung verwendet?",
+            answer1 = "+",
+            answer2 = ".",
+            answer3 = "-",
+            answer4 = "*",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Ganz klassisch wie in vielen Sprachen."
+        ),
+        Question(
+            id = 4,
+            difficulty = 4,
+            questionText = "Standard-Datentyp für ganze Zahlen?",
+            answer1 = "Short",
+            answer2 = "Byte",
+            answer3 = "Int",
+            answer4 = "Long",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Der gängigste Typ für Integer-Werte."
+        ),
+        Question(
+            id = 5,
+            difficulty = 5,
+            questionText = "Wie kommentiert man eine einzelne Zeile?",
+            answer1 = "// Kommentar",
+            answer2 = "/* Kommentar */",
+            answer3 = "# Kommentar",
+            answer4 = "-- Kommentar",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Wie in Java oder C++."
+        ),
+        Question(
+            id = 6,
+            difficulty = 6,
+            questionText = "Schlüsselwort zum Definieren einer Klasse?",
+            answer1 = "class",
+            answer2 = "Class",
+            answer3 = "struct",
+            answer4 = "object",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Das englische Wort für 'Klasse'."
+        ),
+        Question(
+            id = 7,
+            difficulty = 7,
+            questionText = "Boolean-Wert für 'wahr'?",
+            answer1 = "True",
+            answer2 = "TRUE",
+            answer3 = "true",
+            answer4 = "1",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Klein geschrieben, wie in JavaScript."
+        ),
+        Question(
+            id = 8,
+            difficulty = 8,
+            questionText = "Ergebnis von `5 + 3 * 2`?",
+            answer1 = "16",
+            answer2 = "11",
+            answer3 = "13",
+            answer4 = "10",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Punkt vor Strich: 3*2=6, dann 5+6=11."
+        ),
+        Question(
+            id = 9,
+            difficulty = 9,
+            questionText = "Schlüsselwort für nullable Variable?",
+            answer1 = "var?",
+            answer2 = "val?",
+            answer3 = "String?",
+            answer4 = "Int?",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Es ist das Fragezeichen nach dem Typ."
+        ),
+        Question(
+            id = 10,
+            difficulty = 10,
+            questionText = "Standard-Einstiegsfunktion?",
+            answer1 = "public static void main",
+            answer2 = "fun main()",
+            answer3 = "void main()",
+            answer4 = "int main()",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Kurz und prägnant."
+        ),
+
+        // Stufe 2 (Einfach)
+        Question(
+            id = 11,
+            difficulty = 11,
+            questionText = "Welches Schlüsselwort deklariert eine veränderliche Variable?",
+            answer1 = "val",
+            answer2 = "const",
+            answer3 = "var",
+            answer4 = "let",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Denke an 'variable'."
+        ),
+        Question(
+            id = 12,
+            difficulty = 12,
+            questionText = "Zweck von `println()`?",
+            answer1 = "Datei lesen",
+            answer2 = "Zeile ausgeben",
+            answer3 = "Variable deklarieren",
+            answer4 = "Schleife starten",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Es ist für die Konsolenausgabe."
+        ),
+        Question(
+            id = 13,
+            difficulty = 13,
+            questionText = "Korrekter Weg, leere String-Liste zu erstellen?",
+            answer1 = "List<String>()",
+            answer2 = "listOf<String>()",
+            answer3 = "emptyList<String>()",
+            answer4 = "ArrayList<String>()",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Spezifisch für leere, unveränderliche Liste."
+        ),
+        Question(
+            id = 14,
+            difficulty = 14,
+            questionText = "Schlüsselwort für bedingte Codeausführung?",
+            answer1 = "for",
+            answer2 = "while",
+            answer3 = "if",
+            answer4 = "when",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Die grundlegende Bedingungsprüfung."
+        ),
+        Question(
+            id = 15,
+            difficulty = 15,
+            questionText = "Schleife über Zahlen 1 bis 5?",
+            answer1 = "for (i in 1..5)",
+            answer2 = "for (i from 1 to 5)",
+            answer3 = "for (i in 1..5 step 1)",
+            answer4 = "for (i in 1 until 6)",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Der 'range' Operator ist wichtig."
         )
     )
 }

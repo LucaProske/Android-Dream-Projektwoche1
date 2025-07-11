@@ -129,25 +129,25 @@ fun AnswerAndQuestion(
             AnswerButton(
                 answerKey = "answer1",
                 answerText = currentQuestion.answer1,
-                displayLetter = "A:",
+                displayLetter = "A",
                 modifier = Modifier.fillMaxWidth()
             )
             AnswerButton(
                 answerKey = "answer2",
                 answerText = currentQuestion.answer2,
-                displayLetter = "B:",
+                displayLetter = "B",
                 modifier = Modifier.fillMaxWidth()
             )
             AnswerButton(
                 answerKey = "answer3",
                 answerText = currentQuestion.answer3,
-                displayLetter = "C:",
+                displayLetter = "C",
                 modifier = Modifier.fillMaxWidth()
             )
             AnswerButton(
                 answerKey = "answer4",
                 answerText = currentQuestion.answer4,
-                displayLetter = "D:",
+                displayLetter = "D",
                 modifier = Modifier.fillMaxWidth()
             )
         }

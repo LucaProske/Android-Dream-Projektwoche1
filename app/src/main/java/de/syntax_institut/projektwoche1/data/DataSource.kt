@@ -1716,175 +1716,715 @@ object DataSource {
         )
     )
 
-
     val questionsListIos = listOf(
         // Stufe 1 (Sehr einfach)
         Question(
-            id = 1,
+            id = 301,
             difficulty = 1,
-            questionText = "IOS-Frage?",
-            answer1 = "var",
-            answer2 = "val",
-            answer3 = "const",
-            answer4 = "let",
+            questionText = "Die IDE für Apple-Plattformen heißt ...",
+            answer1 = "Android Studio",
+            answer2 = "Visual Studio Code",
+            answer3 = "Xcode",
+            answer4 = "IntelliJ",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Apples IDE."
+        ),
+        Question(
+            id = 302,
+            difficulty = 1,
+            questionText = "Aufgabe von Identifiable in SwiftUI?",
+            answer1 = "Daten asynchron laden",
+            answer2 = "Eindeutige Identifizierung",
+            answer3 = "View-Zustand speichern",
+            answer4 = "Objekte animieren",
             correctAnswer = "answer2",
-            phoneJokerHint = "Denke an 'value' oder 'final'."
-        ),
-        Question(
-            id = 2,
-            difficulty = 2,
-            questionText = "Wie wird eine Funktion definiert?",
-            answer1 = "function",
-            answer2 = "func",
-            answer3 = "fun",
-            answer4 = "def",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Es ist eine Kurzform von 'function'."
-        ),
-        Question(
-            id = 3,
-            difficulty = 3,
-            questionText = "Welcher Operator wird für String-Verkettung verwendet?",
-            answer1 = "+",
-            answer2 = ".",
-            answer3 = "-",
-            answer4 = "*",
-            correctAnswer = "answer1",
-            phoneJokerHint = "Ganz klassisch wie in vielen Sprachen."
-        ),
-        Question(
-            id = 4,
-            difficulty = 4,
-            questionText = "Standard-Datentyp für ganze Zahlen?",
-            answer1 = "Short",
-            answer2 = "Byte",
-            answer3 = "Int",
-            answer4 = "Long",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Der gängigste Typ für Integer-Werte."
-        ),
-        Question(
-            id = 5,
-            difficulty = 5,
-            questionText = "Wie kommentiert man eine einzelne Zeile?",
-            answer1 = "// Kommentar",
-            answer2 = "/* Kommentar */",
-            answer3 = "# Kommentar",
-            answer4 = "-- Kommentar",
-            correctAnswer = "answer1",
-            phoneJokerHint = "Wie in Java oder C++."
-        ),
-        Question(
-            id = 6,
-            difficulty = 6,
-            questionText = "Schlüsselwort zum Definieren einer Klasse?",
-            answer1 = "class",
-            answer2 = "Class",
-            answer3 = "struct",
-            answer4 = "object",
-            correctAnswer = "answer1",
-            phoneJokerHint = "Das englische Wort für 'Klasse'."
-        ),
-        Question(
-            id = 7,
-            difficulty = 7,
-            questionText = "Boolean-Wert für 'wahr'?",
-            answer1 = "True",
-            answer2 = "TRUE",
-            answer3 = "true",
-            answer4 = "1",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Klein geschrieben, wie in JavaScript."
-        ),
-        Question(
-            id = 8,
-            difficulty = 8,
-            questionText = "Ergebnis von `5 + 3 * 2`?",
-            answer1 = "16",
-            answer2 = "11",
-            answer3 = "13",
-            answer4 = "10",
-            correctAnswer = "answer2",
-            phoneJokerHint = "Punkt vor Strich: 3*2=6, dann 5+6=11."
-        ),
-        Question(
-            id = 9,
-            difficulty = 9,
-            questionText = "Schlüsselwort für nullable Variable?",
-            answer1 = "var?",
-            answer2 = "val?",
-            answer3 = "String?",
-            answer4 = "Int?",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Es ist das Fragezeichen nach dem Typ."
-        ),
-        Question(
-            id = 10,
-            difficulty = 10,
-            questionText = "Standard-Einstiegsfunktion?",
-            answer1 = "public static void main",
-            answer2 = "fun main()",
-            answer3 = "void main()",
-            answer4 = "int main()",
-            correctAnswer = "answer2",
-            phoneJokerHint = "Kurz und prägnant."
+            phoneJokerHint = "Für eindeutige IDs."
         ),
 
         // Stufe 2 (Einfach)
         Question(
-            id = 11,
-            difficulty = 11,
-            questionText = "Welches Schlüsselwort deklariert eine veränderliche Variable?",
-            answer1 = "val",
-            answer2 = "const",
-            answer3 = "var",
-            answer4 = "let",
+            id = 303,
+            difficulty = 2,
+            questionText = "Welcher Begriff gehört nicht zu SwiftUI?",
+            answer1 = "NavigationStack",
+            answer2 = "ZStack",
+            answer3 = "FlexGrid",
+            answer4 = "VStack",
             correctAnswer = "answer3",
-            phoneJokerHint = "Denke an 'variable'."
+            phoneJokerHint = "Kein SwiftUI-Layout."
         ),
         Question(
-            id = 12,
-            difficulty = 12,
-            questionText = "Zweck von `println()`?",
-            answer1 = "Datei lesen",
-            answer2 = "Zeile ausgeben",
-            answer3 = "Variable deklarieren",
-            answer4 = "Schleife starten",
+            id = 304,
+            difficulty = 2,
+            questionText = "Wofür gibt es async/await in Swift?",
+            answer1 = "Mehrere Apps ausführen",
+            answer2 = "Fehler verstecken",
+            answer3 = "Code langsamer",
+            answer4 = "Asynchron warten",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Für nicht-blockierenden Code."
+        ),
+
+        // Stufe 3 (Immer noch einfach)
+        Question(
+            id = 305,
+            difficulty = 3,
+            questionText = "Welche Techniken sind relevant für parallele Abläufe?",
+            answer1 = "DispatchQueue",
+            answer2 = "Task",
+            answer3 = "Async/Await",
+            answer4 = "Alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind für Parallelität."
+        ),
+        Question(
+            id = 306,
+            difficulty = 3,
+            questionText = "Was passiert in einem do/try/catch-Block?",
+            answer1 = "Views neu aufbauen",
+            answer2 = "Fehler behandeln",
+            answer3 = "Schriftarten laden",
+            answer4 = "Events animieren",
             correctAnswer = "answer2",
-            phoneJokerHint = "Es ist für die Konsolenausgabe."
+            phoneJokerHint = "Zur Fehlerbehandlung."
+        ),
+
+        // Stufe 4 (Mittelleicht)
+        Question(
+            id = 307,
+            difficulty = 4,
+            questionText = "Welche der folgenden Antworten ist ein String?",
+            answer1 = "28",
+            answer2 = "false",
+            answer3 = "true",
+            answer4 = "“Ich bin ein String”",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Erkennbar an Anführungszeichen."
         ),
         Question(
-            id = 13,
-            difficulty = 13,
-            questionText = "Korrekter Weg, leere String-Liste zu erstellen?",
-            answer1 = "List<String>()",
-            answer2 = "listOf<String>()",
-            answer3 = "emptyList<String>()",
-            answer4 = "ArrayList<String>()",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Spezifisch für leere, unveränderliche Liste."
-        ),
-        Question(
-            id = 14,
-            difficulty = 14,
-            questionText = "Schlüsselwort für bedingte Codeausführung?",
-            answer1 = "for",
-            answer2 = "while",
-            answer3 = "if",
-            answer4 = "when",
-            correctAnswer = "answer3",
-            phoneJokerHint = "Die grundlegende Bedingungsprüfung."
-        ),
-        Question(
-            id = 15,
-            difficulty = 15,
-            questionText = "Schleife über Zahlen 1 bis 5?",
-            answer1 = "for (i in 1..5)",
-            answer2 = "for (i from 1 to 5)",
-            answer3 = "for (i in 1..5 step 1)",
-            answer4 = "for (i in 1 until 6)",
+            id = 308,
+            difficulty = 4,
+            questionText = "Was ist SwiftUI?",
+            answer1 = "Deklaratives UI-Framework",
+            answer2 = "Vorgänger von UI-Kit",
+            answer3 = "Programmiersprache",
+            answer4 = "Android Framework",
             correctAnswer = "answer1",
-            phoneJokerHint = "Der 'range' Operator ist wichtig."
+            phoneJokerHint = "Modernes UI von Apple."
+        ),
+
+        // Stufe 5 (Mittel)
+        Question(
+            id = 309,
+            difficulty = 5,
+            questionText = "Wie kann man in Swift eine Konstante definieren?",
+            answer1 = "mit let",
+            answer2 = "mit var",
+            answer3 = "mit const",
+            answer4 = "mit def",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Kurz für 'let it be'."
+        ),
+        Question(
+            id = 310,
+            difficulty = 5,
+            questionText = "Wofür steht MVVM in SwiftUI?",
+            answer1 = "Model View ViewModel",
+            answer2 = "Main View ViewManager",
+            answer3 = "Move View Value Modifier",
+            answer4 = "Most Valuable ViewModel",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Ein Architekturmuster."
+        ),
+
+        // Stufe 6 (Mittel)
+        Question(
+            id = 311,
+            difficulty = 6,
+            questionText = "Was bedeutet Optional in Swift?",
+            answer1 = "Alternative zu String",
+            answer2 = "Wert, der nil sein kann",
+            answer3 = "Pflichtfeld",
+            answer4 = "Methode",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Kann 'nichts' enthalten."
+        ),
+        Question(
+            id = 312,
+            difficulty = 6,
+            questionText = "Was bedeutet guard in Swift?",
+            answer1 = "Schützt vor Viren",
+            answer2 = "Beendet die App",
+            answer3 = "Bricht aus Schleife aus",
+            answer4 = "Abbruch bei falscher Bedingung",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Sicherer Exit."
+        ),
+
+        // Stufe 7 (Mittelschwer)
+        Question(
+            id = 313,
+            difficulty = 7,
+            questionText = "Wie wird ein Array in Swift erstellt?",
+            answer1 = "new array = new []",
+            answer2 = "let list = create new Array()",
+            answer3 = "let a = [1,2,3]",
+            answer4 = "var x = Array.new.[].init",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Klammern für Arrays."
+        ),
+        Question(
+            id = 314,
+            difficulty = 7,
+            questionText = "Wofür steht let in Swift?",
+            answer1 = "Für veränderbare Variablen",
+            answer2 = "Für Konstanten",
+            answer3 = "Für Schleifen",
+            answer4 = "Für Methoden",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für unveränderliche Werte."
+        ),
+
+        // Stufe 8 (Schwer)
+        Question(
+            id = 315,
+            difficulty = 8,
+            questionText = "Wofür steht das Fragezeichen bei Variablen in Swift?",
+            answer1 = "Zwangsweise Zuweisung",
+            answer2 = "Optionaler Wert",
+            answer3 = "Konstante",
+            answer4 = "Integer-Wert",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Kann 'nil' sein."
+        ),
+        Question(
+            id = 316,
+            difficulty = 8,
+            questionText = "Wofür wird EnvironmentObject in SwiftUI genutzt?",
+            answer1 = "Daten appweit weitergeben",
+            answer2 = "Design automatisch ändern",
+            answer3 = "Musik abspielen",
+            answer4 = "Akkuverbrauch messen",
+            correctAnswer = "answer1",
+            phoneJokerHint = "App-weite Daten."
+        ),
+
+        // Stufe 9 (Sehr schwer)
+        Question(
+            id = 317,
+            difficulty = 9,
+            questionText = "Was ist richtig beim Vergleich von ObservedObject und StateObject?",
+            answer1 = "Beide haben dieselbe Funktion",
+            answer2 = "StateObject erstellt, ObservedObject bekommt",
+            answer3 = "StateObject nur Texte, ObservedObject Zahlen",
+            answer4 = "ObservedObject lädt Internetdaten",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Erstellung vs. Empfang."
+        ),
+        Question(
+            id = 318,
+            difficulty = 9,
+            questionText = "Was bewirkt ForEach in SwiftUI?",
+            answer1 = "Zeigt viele Views aus Liste",
+            answer2 = "Speichert Daten in Cloud",
+            answer3 = "Macht Liste unsichtbar",
+            answer4 = "Löscht doppelte Einträge",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Für Listen-Views."
+        ),
+
+        // Stufe 10 (Expertenwissen)
+        Question(
+            id = 319,
+            difficulty = 10,
+            questionText = "Wie funktioniert @EnvironmentObject?",
+            answer1 = "Macht Daten in vielen Views verfügbar",
+            answer2 = "Erstellt neue Umgebungs-Views",
+            answer3 = "Verwaltet lokale Dateien",
+            answer4 = "Führt Netzwerkcode aus",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Teilt Objekte in Hierarchie."
+        ),
+        Question(
+            id = 320,
+            difficulty = 10,
+            questionText = "Wofür wird @Binding in SwiftUI verwendet?",
+            answer1 = "Verbindung Views/Netzwerk",
+            answer2 = "Geteilte Werte zwischen Views",
+            answer3 = "Verschlüsselung Eingaben",
+            answer4 = "Speicherung Verbindungs-Daten",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Zwei-Wege-Bindung."
+        ),
+
+        // Stufe 11 (Sehr schwer)
+        Question(
+            id = 321,
+            difficulty = 11,
+            questionText = "Welche Aufgabe erfüllt @State in SwiftUI?",
+            answer1 = "Speichert Kontakte",
+            answer2 = "Beobachtet UI-Animationen",
+            answer3 = "Speichert UI-Zustand",
+            answer4 = "Verknüpft Storyboards",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Lokaler View-Zustand."
+        ),
+        Question(
+            id = 322,
+            difficulty = 11,
+            questionText = "Welche Struktur ordnet Views horizontal an?",
+            answer1 = "VStack",
+            answer2 = "HStack",
+            answer3 = "Spacer",
+            answer4 = "ZStack",
+            correctAnswer = "answer2",
+            phoneJokerHint = "H für Horizontal."
+        ),
+
+        // Stufe 12 (Expertenwissen)
+        Question(
+            id = 323,
+            difficulty = 12,
+            questionText = "Welche Struktur ordnet Views vertikal an?",
+            answer1 = "VStack",
+            answer2 = "HStack",
+            answer3 = "Spacer",
+            answer4 = "ZStack",
+            correctAnswer = "answer1",
+            phoneJokerHint = "V für Vertikal."
+        ),
+        Question(
+            id = 324,
+            difficulty = 12,
+            questionText = "Was bewirkt ein Spacer() in einer SwiftUI-Ansicht?",
+            answer1 = "Speichert leere Datenfelder",
+            answer2 = "Fügt Abstand zwischen Views ein",
+            answer3 = "Vergrößert Text",
+            answer4 = "Zeigt Linie an",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für flexiblen Leerraum."
+        ),
+
+        // Stufe 13 (Sehr schwer)
+        Question(
+            id = 325,
+            difficulty = 13,
+            questionText = "Welcher Parameter für SFSymbol in Image?",
+            answer1 = "Image(sfSymbol: “…”)",
+            answer2 = "Image(systemName: “…”)",
+            answer3 = "Image(icon: “…”)",
+            answer4 = "Kein Parameter",
+            correctAnswer = "answer2",
+            phoneJokerHint = "System-Icons."
+        ),
+        Question(
+            id = 326,
+            difficulty = 13,
+            questionText = "Welche Stacks gibt es in SwiftUI?",
+            answer1 = "HStack, BStack und VStack",
+            answer2 = "HStack, VStack und ZStack",
+            answer3 = "HStack, ZStack und YStack",
+            answer4 = "HStack, KStack und MStack",
+            correctAnswer = "answer2",
+            phoneJokerHint = "H, V, Z."
+        ),
+
+        // Stufe 14 (Expertenwissen)
+        Question(
+            id = 327,
+            difficulty = 14,
+            questionText = "Welche Aussage zu Text in SwiftUI ist korrekt?",
+            answer1 = "Keine Modifikatoren",
+            answer2 = "Nur für Eingaben",
+            answer3 = "Zeigt Text, formatierbar",
+            answer4 = "Skaliert automatisch",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Text ist vielseitig."
+        ),
+        Question(
+            id = 328,
+            difficulty = 14,
+            questionText = "Welche Elemente dienen der Strukturierung von Views?",
+            answer1 = "VStack",
+            answer2 = "ZStack",
+            answer3 = "HStack",
+            answer4 = "Alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind Layout-Container."
+        ),
+
+        // Stufe 15 (Millionenfrage)
+        Question(
+            id = 329,
+            difficulty = 15,
+            questionText = "Wofür werden SF Symbols verwendet?",
+            answer1 = "Apps automatisch übersetzen",
+            answer2 = "Standardisierte Icons in iOS-Apps",
+            answer3 = "Datenbanken gestalten",
+            answer4 = "Akkuverbrauch senken",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Apples Icon-Set."
+        ),
+        Question(
+            id = 330,
+            difficulty = 15,
+            questionText = "Wozu dient .padding() in SwiftUI?",
+            answer1 = "Abstand um Element",
+            answer2 = "Text zentrieren",
+            answer3 = "Daten speichern",
+            answer4 = "Hintergrundfarben setzen",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Fügt Innenabstand hinzu."
+        ),
+
+        // Weitere iOS/Swift UI Fragen
+        // Stufe 1 (Sehr einfach)
+        Question(
+            id = 368,
+            difficulty = 1,
+            questionText = "Welche View ermöglicht vertikales/horizontales Scrollen?",
+            answer1 = "VerticalScroller",
+            answer2 = "HorizontalScroller",
+            answer3 = "ScrollView",
+            answer4 = "Grid",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Für scrollbaren Inhalt."
+        ),
+        Question(
+            id = 369,
+            difficulty = 1,
+            questionText = "Welche Modifier lassen sich auf Text(“Hallo”) anwenden?",
+            answer1 = ".font()",
+            answer2 = ".fontWeight()",
+            answer3 = ".bold()",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind Text-Modifikatoren."
+        ),
+
+        // Stufe 2 (Einfach)
+        Question(
+            id = 370,
+            difficulty = 2,
+            questionText = "Welche Property Wrapper für Datenbindung?",
+            answer1 = "@Binding",
+            answer2 = "@State",
+            answer3 = "@Binding und @State",
+            answer4 = "@Observable",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Beide für UI-Bindung."
+        ),
+        Question(
+            id = 371,
+            difficulty = 2,
+            questionText = "Was passiert bei einem Toggle in SwiftUI?",
+            answer1 = "String Wert verändert",
+            answer2 = "Int Wert verändert",
+            answer3 = "Bool Wert verändert",
+            answer4 = "Double Wert verändert",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Schalter-Zustand."
+        ),
+
+        // Stufe 3 (Immer noch einfach)
+        Question(
+            id = 372,
+            difficulty = 3,
+            questionText = "Welche Eingabeviews gibt es in SwiftUI?",
+            answer1 = "SecureField",
+            answer2 = "DatePicker",
+            answer3 = "Slider",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind Eingabeelemente."
+        ),
+        Question(
+            id = 373,
+            difficulty = 3,
+            questionText = "Warum ist UUID() nützlich mit ForEach?",
+            answer1 = "UUID sortiert Liste",
+            answer2 = "UUID eindeutige Identifikation",
+            answer3 = "UUID zeigt Datum",
+            answer4 = "UUID zeigt Text",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für eindeutige Elemente."
+        ),
+
+        // Stufe 4 (Mittelleicht)
+        Question(
+            id = 374,
+            difficulty = 4,
+            questionText = "Welche Elemente benötigen einen Typ, der Identifiable ist?",
+            answer1 = "Picker",
+            answer2 = "ForEach",
+            answer3 = "List",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Für eindeutige Elemente in Listen."
+        ),
+        Question(
+            id = 375,
+            difficulty = 4,
+            questionText = "Was ist eine bedingte View in SwiftUI?",
+            answer1 = "Nur Dark Mode",
+            answer2 = "Ersetzt andere Views",
+            answer3 = "Mehrfach gerendert",
+            answer4 = "Nur bei wahrer if-Bedingung",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Sichtbarkeit abhängig von Bedingung."
+        ),
+
+        // Stufe 5 (Mittel)
+        Question(
+            id = 376,
+            difficulty = 5,
+            questionText = "Wie wird ein Picker normalerweise in SwiftUI verwendet?",
+            answer1 = "Scrollbare Textfelder",
+            answer2 = "Zwischen Screens wechseln",
+            answer3 = "Benutzer wählt aus Optionen",
+            answer4 = "Views verknüpfen",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Für Auswahlmenüs."
+        ),
+        Question(
+            id = 377,
+            difficulty = 5,
+            questionText = "Was ermöglicht ein NavigationLink in SwiftUI?",
+            answer1 = "Öffnet neues Fenster",
+            answer2 = "Wechsel zu neuer View beim Tippen",
+            answer3 = "Automatischer Dark Mode",
+            answer4 = "Liste bearbeiten",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für Navigation."
+        ),
+
+        // Stufe 6 (Mittel)
+        Question(
+            id = 378,
+            difficulty = 6,
+            questionText = "Welche Elemente für Navigation in SwiftUI?",
+            answer1 = "NavigationStack",
+            answer2 = "NavigationLink",
+            answer3 = "TabView",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind Navigations-Elemente."
+        ),
+        Question(
+            id = 379,
+            difficulty = 6,
+            questionText = "Was macht .sheet() in SwiftUI?",
+            answer1 = "Zeigt neue View modal an",
+            answer2 = "Erstellt neue Liste",
+            answer3 = "Fügt Alert hinzu",
+            answer4 = "Fügt Navigation hinzu",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Modales Fenster."
+        ),
+
+        // Stufe 7 (Mittelschwer)
+        Question(
+            id = 380,
+            difficulty = 7,
+            questionText = "Wann wird .swipeActions in SwiftUI-Liste verwendet?",
+            answer1 = "Liste filtern",
+            answer2 = "Inhalte sortieren",
+            answer3 = "Mehrere Zeilen auswählen",
+            answer4 = "Wischaktionen für Listenelemente",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Aktionen beim Wischen."
+        ),
+        Question(
+            id = 381,
+            difficulty = 7,
+            questionText = "Was ist FocusState in SwiftUI?",
+            answer1 = "Wechselt Apps",
+            answer2 = "Steuert Tastaturfokus",
+            answer3 = "Möglichkeit zur Navigation",
+            answer4 = "Speichert gedrückte View",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für Eingabefelder."
+        ),
+
+        // Stufe 8 (Schwer)
+        Question(
+            id = 382,
+            difficulty = 8,
+            questionText = "Mit welchen Komponenten werden Benutzerformulare erstellt?",
+            answer1 = "SecureField",
+            answer2 = "Form",
+            answer3 = "TextField",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind Formular-Elemente."
+        ),
+        Question(
+            id = 383,
+            difficulty = 8,
+            questionText = "Was macht ein Alert in SwiftUI?",
+            answer1 = "Schließt App bei Fehlern",
+            answer2 = "Startet Anruf",
+            answer3 = "Zeigt Warnung/Nachricht mit Buttons",
+            answer4 = "Fügt neue View hinzu",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Pop-up-Nachricht."
+        ),
+
+        // Stufe 9 (Sehr schwer)
+        Question(
+            id = 384,
+            difficulty = 9,
+            questionText = "Wofür wird TabView in SwiftUI verwendet?",
+            answer1 = "Text horizontal scrollen",
+            answer2 = "Zwischen Views wechseln",
+            answer3 = "Bilder nebeneinander",
+            answer4 = "Inhalte per Wisch löschen",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für Tabs."
+        ),
+        Question(
+            id = 385,
+            difficulty = 9,
+            questionText = "Welche Rolle spielt NavigationPath im Vergleich zu NavigationStack?",
+            answer1 = "Hält Verlauf der Navigation",
+            answer2 = "Bestimmt Button-Farbe",
+            answer3 = "Sorgt für Animation",
+            answer4 = "Zeigt Listen in anderen Farben",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Speichert den Navigationspfad."
+        ),
+
+        // Stufe 10 (Expertenwissen)
+        Question(
+            id = 386,
+            difficulty = 10,
+            questionText = "Was ist die Hauptaufgabe einer List in SwiftUI?",
+            answer1 = "Anzeige von Popups",
+            answer2 = "Sortiert Apps",
+            answer3 = "Zeigt nur ein Element",
+            answer4 = "Zeigt scrollbare Listen von Daten",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Für scrollbare Datenlisten."
+        ),
+        Question(
+            id = 387,
+            difficulty = 10,
+            questionText = "Wann wird AsyncImage verwendet?",
+            answer1 = "Für asynchrones Laden von Bildern über Netz",
+            answer2 = "Bilder lokal gespeichert",
+            answer3 = "Bild aus Swift Data laden",
+            answer4 = "Animierte Textansichten",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Für Netzwerkbilder."
+        ),
+
+        // Stufe 11 (Sehr schwer)
+        Question(
+            id = 388,
+            difficulty = 11,
+            questionText = "Welche Property Wrapper zur Zustandsverwaltung in View?",
+            answer1 = "@State",
+            answer2 = "@EnvironmentObject",
+            answer3 = "@StateObject",
+            answer4 = "alle",
+            correctAnswer = "answer4",
+            phoneJokerHint = "Alle sind für Zustandsverwaltung."
+        ),
+        Question(
+            id = 389,
+            difficulty = 11,
+            questionText = "Was macht @EnvironmentObject?",
+            answer1 = "Text an Konsole",
+            answer2 = "Teilt Objekt durch View-Hierarchie",
+            answer3 = "API-Authentifizierung",
+            answer4 = "Animiert Übergänge",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Globaler Zugriff auf Objekte."
+        ),
+
+        // Stufe 12 (Expertenwissen)
+        Question(
+            id = 390,
+            difficulty = 12,
+            questionText = "Was ist der Unterschied zwischen @StateObject und @ObservedObject?",
+            answer1 = "@StateObject erstellt, @ObservedObject nutzt extern",
+            answer2 = "@StateObject lädt Bilder, @ObservedObject zeigt Texte",
+            answer3 = "Kein Unterschied",
+            answer4 = "@StateObject für große Daten, @ObservedObject für kleine",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Besitz vs. Referenz."
+        ),
+        Question(
+            id = 391,
+            difficulty = 12,
+            questionText = "Wie wird ein View in SwiftUI erstellt?",
+            answer1 = "Mit einer Klasse",
+            answer2 = "Mit einer Struktur",
+            answer3 = "Mit einer Methode",
+            answer4 = "Mit einer Schleife",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Views sind Value Types."
+        ),
+
+        // Stufe 13 (Sehr schwer)
+        Question(
+            id = 392,
+            difficulty = 13,
+            questionText = "Was passiert bei .onAppear()?",
+            answer1 = "View verschwindet",
+            answer2 = "View lädt Daten beim Erscheinen",
+            answer3 = "View wird geschlossen",
+            answer4 = "View wird deaktiviert",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Lebenszyklus-Methode."
+        ),
+        Question(
+            id = 393,
+            difficulty = 13,
+            questionText = "Wie werden Daten zwischen Views übergeben?",
+            answer1 = "Mit @Binding",
+            answer2 = "Mit import",
+            answer3 = "Mit for",
+            answer4 = "Mit enum",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Für bidirektionale Daten."
+        ),
+
+        // Stufe 14 (Expertenwissen)
+        Question(
+            id = 394,
+            difficulty = 14,
+            questionText = "Was bewirkt .clipShape(Circle()) in SwiftUI?",
+            answer1 = "Die View wird rund ausgeschnitten",
+            answer2 = "Die View wird automatisch animiert",
+            answer3 = "Die View wird gelöscht",
+            answer4 = "Die View zeigt ein Quadrat an",
+            correctAnswer = "answer1",
+            phoneJokerHint = "Formt die View."
+        ),
+        Question(
+            id = 395,
+            difficulty = 14,
+            questionText = "Wofür gibt es das Codable-Protokoll in Swift?",
+            answer1 = "Um Schriftarten automatisch zu laden",
+            answer2 = "Um Daten in JSON und zurück umzuwandeln",
+            answer3 = "Um Netzwerkeinstellungen zu ändern",
+            answer4 = "Um mit KI automatisch Code zu generieren",
+            correctAnswer = "answer2",
+            phoneJokerHint = "Für Serialisierung/Deserialisierung."
+        ),
+
+        // Stufe 15 (Millionenfrage)
+        Question(
+            id = 396,
+            difficulty = 15,
+            questionText = "Was ist das Client-Server-Modell?",
+            answer1 = "Ein System, das ohne Internet automatisch Daten austauscht",
+            answer2 = "Ein Modell, um Musik per Bluetooth zu streamen",
+            answer3 = "Ein System, bei dem der Client Daten vom Server anfragt",
+            answer4 = "Ein Modell, welches nur in Offline-Apps nutzbar ist",
+            correctAnswer = "answer3",
+            phoneJokerHint = "Grundprinzip der Web-Kommunikation."
         )
     )
 }

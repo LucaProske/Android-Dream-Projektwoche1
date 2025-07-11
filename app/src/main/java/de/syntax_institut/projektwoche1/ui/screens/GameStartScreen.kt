@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.syntax_institut.projektwoche1.data.DataSource
 import de.syntax_institut.projektwoche1.ui.components.AudienceJokerDisplay
-import de.syntax_institut.projektwoche1.ui.components.AudienceJokerDisplayHeiko
 import de.syntax_institut.projektwoche1.ui.components.Background
 import de.syntax_institut.projektwoche1.ui.components.GameLoser
 import de.syntax_institut.projektwoche1.ui.components.GameWinner
@@ -146,7 +145,7 @@ fun GameStartScreen(
                             ) {
                                 if (showAudienceJokerDisplay) {
                                     if (currentQuestion != null) {
-                                        AudienceJokerDisplayHeiko(
+                                        AudienceJokerDisplay(
                                             modifier = Modifier.fillMaxSize(),
                                             question = currentQuestion
                                         )
